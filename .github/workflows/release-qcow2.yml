@@ -1,0 +1,140 @@
+name: Release qcow2 Images
+
+on:
+  workflow_dispatch:
+    inputs:
+      track:
+        description: "Track to build and release"
+        required: true
+        default: "rolling"
+        type: choice
+        options:
+          - rolling
+          - m10
+          - both
+      tag:
+        description: "Release tag (leave empty to auto-generate, e.g. rolling-YYYYMMDD)"
+        required: false
+        default: ""
+        type: string
+  push:
+    tags:
+      - "rolling-*"
+      - "m10-*"
+      - "v*"
+
+permissions:
+  contents: write
+
+env:
+  TIZEN64_BUILDER_IMAGE: tizen64-exp-builder:latest
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        track: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.track == 'both') && fromJSON('["rolling","m10"]') || (github.event_name == 'workflow_dispatch') && fromJSON(format('["{0}"]', github.event.inputs.track)) || startsWith(github.ref_name, 'm10-') && fromJSON('["m10"]') || fromJSON('["rolling"]') }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          sudo docker system prune -af || true
+          df -h
+
+      - name: Install host image tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-utils zstd curl
+
+      - name: Verify pinned Tizen repomd.xml SHA-256 checksums
+        run: ./scripts/verify-repos.sh "${{ matrix.track }}"
+
+      - name: Build OCI builder container (openSUSE Tumbleweed + KIWI NG)
+        run: ./scripts/build-container.sh
+
+      - name: Prepare rootfs and create disk image (${{ matrix.track }})
+        run: |
+          ./scripts/build-kiwi.sh "${{ matrix.track }}"
+          ./scripts/build-kiwi.sh "create-${{ matrix.track }}"
+
+      - name: Finalize QEMU/KVM qcow2 image (${{ matrix.track }})
+        run: |
+          ./scripts/finalize-hybrid-image.sh "${{ matrix.track }}"
+
+      - name: Compress and checksum release artifact
+        id: artifact
+        run: |
+          set -euo pipefail
+          TRACK="${{ matrix.track }}"
+          DATE_STAMP="$(date -u +%Y%m%d)"
+          if [ "$TRACK" = "rolling" ]; then
+            NAME="tizen64-rolling-${DATE_STAMP}.qcow2"
+          else
+            M10_VER="$(awk -F'"' '/^M10_VERSION=/{print $2}' sources.lock)"
+            NAME="${M10_VER:-tizen64-m10}.qcow2"
+          fi
+
+          QCOW2_SRC="$(find "out/$TRACK" -maxdepth 1 -name '*.qcow2' | head -n1)"
+          test -n "$QCOW2_SRC"
+          mkdir -p release
+          cp "$QCOW2_SRC" "release/$NAME"
+          zstd -T0 -10 "release/$NAME" -o "release/${NAME}.zst"
+          rm -f "release/$NAME"
+          (cd release && sha256sum "${NAME}.zst" > "${NAME}.zst.sha256")
+          ls -lh release/
+
+          TAG="${{ github.event.inputs.tag }}"
+          if [ -z "$TAG" ]; then
+            if [ "${{ github.event_name }}" = "push" ]; then
+              TAG="${{ github.ref_name }}"
+            elif [ "$TRACK" = "rolling" ]; then
+              TAG="rolling-${DATE_STAMP}"
+            else
+              TAG="${M10_VER:-m10-${DATE_STAMP}}"
+            fi
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "file=release/${NAME}.zst" >> "$GITHUB_OUTPUT"
+          echo "sha=release/${NAME}.zst.sha256" >> "$GITHUB_OUTPUT"
+
+      - name: Upload artifact to workflow run
+        uses: actions/upload-artifact@v4
+        with:
+          name: tizen64-${{ matrix.track }}-qcow2
+          path: |
+            ${{ steps.artifact.outputs.file }}
+            ${{ steps.artifact.outputs.sha }}
+          retention-days: 14
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.artifact.outputs.tag }}
+          name: Tizen64 (${{ matrix.track }}) — ${{ steps.artifact.outputs.tag }}
+          generate_release_notes: true
+          files: |
+            ${{ steps.artifact.outputs.file }}
+            ${{ steps.artifact.outputs.sha }}
+          body: |
+            Unofficial pure-Tizen CLI/server `x86_64` QEMU/KVM image built 100% from `download.tizen.org`.
+
+            > **Disclaimer:** This project is unofficial and is **not** affiliated with, endorsed by, or connected to Samsung Electronics or the Linux Foundation.
+
+            ### Default Credentials (Local QEMU Bring-Up Only)
+            - User: `tizen` / `tizen` (`sudo`)
+            - Root: `root` / `tizen`
+            Change passwords immediately before exposing this image to any network.
+
+            ### Quick Boot
+            ```bash
+            zstd -d *.qcow2.zst
+            ./scripts/run-qemu.sh --uefi *.qcow2   # rolling
+            ./scripts/run-qemu.sh --bios *.qcow2   # m10
+            ```
