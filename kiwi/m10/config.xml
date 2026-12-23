@@ -2,7 +2,7 @@
 <image schemaversion="7.4" name="tizen64-exp-m10">
     <description type="system">
         <author>Tizen64 Community (Unofficial)</author>
-        <contact>tizen64-experimental</contact>
+        <contact>tizen64</contact>
         <specification>Tizen64 Experimental — Track 1 (Tizen 10.0 Milestone), 100% Pure Tizen CLI/Server, ext4 32GB GPT, SMACK disabled</specification>
     </description>
 

@@ -2,7 +2,7 @@
 
 > **Project Name:** **Tizen64 (Experimental — Pure Tizen Track)**
 > **Status:** Locked v3 (updated from 20-question next-plan review, Dec 2026)
-> **Canonical Path:** `$HOME/Git/tizen64-experimental/docs/implementation-plan.md` *(mirrored to `$HOME/tizen64-experimental-implementation-plan.md`)*
+> **Canonical Path:** `$HOME/Git/tizen64/docs/implementation-plan.md` *(mirrored to `$HOME/tizen64-implementation-plan.md`)*
 > **Target:** Unofficial, FOSS-focused, mutable, **CLI-first (no GUI)** `x86_64` PC/server-like distribution built **100% from official Tizen repositories** (`download.tizen.org`) with **"Tizen GNU/Linux"** compatibility — **QEMU/KVM only**, zero external distro repos.
 > **Tracks:** **Rolling Snapshot** (primary dev, `tizen64-rolling-YYYYMMDD`, `kernel 6.18.67` -> custom `6.18 LTS`) + **Tizen 10.0 Milestone (`m10`)** (frozen legacy-stable fallback, `tizen64-m10-v0.x`, `kernel 4.4.35` + optional custom `6.18 LTS` variant) — future `tizen11/` track once official URLs + bootable kernel/`systemd` exist.
 > **Priority:** Stability, pure-Tizen reproducibility, clean single-builder parity (KIWI-accelerated vs. official MIC/GBS), zero failed `systemd` units, and documented gaps with no silent hacks.
@@ -32,7 +32,7 @@
 * **No GPG signatures upstream (`gpgcheck=0`):** Because none of the 4 `repodata/` directories ship `repomd.xml.asc` or `repomd.xml.key`, keep `gpgcheck=0` over HTTPS **and pin/verify `repomd.xml` SHA-256 checksums** via `sources.lock` + `scripts/verify-repos.sh` so tampered/corrupted metadata fails loudly.
 * **`zypper dup` blocked:** `/usr/local/bin/zypper` wrapper blocks `dup` and `dist-upgrade` (which falsely reinstall identical RPMs on Tizen) and prints an explanation.
 * **Sanctioned upgrades:** Both **image-based replacement / pinned lockfile snapshots** and **`zypper up` only** for minor updates within the pinned repo.
-* **No cross-distro mixing:** Missing PC drivers, firmware, or CLI tools are documented in [tizen10-gaps.md](file:///home/jimedrand/Git/tizen64-experimental/docs/tizen10-gaps.md) or built manually as neutral RPMs rather than pulled from external repos.
+* **No cross-distro mixing:** Missing PC drivers, firmware, or CLI tools are documented in [tizen10-gaps.md](file:///home/jimedrand/Git/tizen64/docs/tizen10-gaps.md) or built manually as neutral RPMs rather than pulled from external repos.
 
 ---
 
@@ -67,7 +67,7 @@
 **Supported Build Paths:**
 1. **KIWI-Accelerated (Primary Rootfs Assembler):**
    * **KIWI NG** inside unpinned rolling **openSUSE Tumbleweed** OCI container handles **fast rootfs assembly only**.
-   * One shared, idempotent finalizer script ([finalize-hybrid-image.sh](file:///home/jimedrand/Git/tizen64-experimental/scripts/finalize-hybrid-image.sh)) applies `overlay/tizen-gnu-linux/`, configures partitions/bootloader (**M10 = Legacy BIOS**, **Rolling = hybrid BIOS+UEFI**), runs SMACK scan, and writes `.qcow2`.
+   * One shared, idempotent finalizer script ([finalize-hybrid-image.sh](file:///home/jimedrand/Git/tizen64/scripts/finalize-hybrid-image.sh)) applies `overlay/tizen-gnu-linux/`, configures partitions/bootloader (**M10 = Legacy BIOS**, **Rolling = hybrid BIOS+UEFI**), runs SMACK scan, and writes `.qcow2`.
 2. **Manual Neutral RPM Builds (`rpmbuild` stage):**
    * Dedicated `rpmbuild` stage inside the Tumbleweed OCI builder container for custom **`6.18 LTS` kernel + headers**, full upstream **`linux-firmware`**, **`nano`**, and **`tizen-gnu-linux-compat`**.
 3. **Official Tizen Tooling (MIC first, then GBS — after Phase 1):**
@@ -82,7 +82,7 @@
 > o = Done · ~ = In progress · NY = Not yet · x = Not implemented
 
 ### Phase 0 — Completed
-- [o] Verified live `download.tizen.org` URLs, package matrices ([tizen10-pkg-audit.md](file:///home/jimedrand/Git/tizen64-experimental/docs/tizen10-pkg-audit.md)), gap log ([tizen10-gaps.md](file:///home/jimedrand/Git/tizen64-experimental/docs/tizen10-gaps.md)), and exclusions ([exclusions.md](file:///home/jimedrand/Git/tizen64-experimental/docs/exclusions.md)).
+- [o] Verified live `download.tizen.org` URLs, package matrices ([tizen10-pkg-audit.md](file:///home/jimedrand/Git/tizen64/docs/tizen10-pkg-audit.md)), gap log ([tizen10-gaps.md](file:///home/jimedrand/Git/tizen64/docs/tizen10-gaps.md)), and exclusions ([exclusions.md](file:///home/jimedrand/Git/tizen64/docs/exclusions.md)).
 
 ### Phase 1 — Core Stabilization (QEMU/KVM Only)
 - [o] Remove `tizen-builder/`, `tizen64-builder/`, and all `.vmdk`/`.vmx` generation.
