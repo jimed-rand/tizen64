@@ -1,6 +1,6 @@
 # Tizen64 Experimental — Pinned Pure-Tizen Repository Lockfile
 # Verified over HTTPS via scripts/verify-repos.sh (gpgcheck=0 upstream; no repomd.xml.asc/key).
-LOCK_UPDATED="2026-12-23"
+LOCK_UPDATED="2026-12-24"
 
 # Release naming conventions
 ROLLING_VERSION_PREFIX="tizen64-rolling"
@@ -11,7 +11,7 @@ ROLLING_BASE_URL="https://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base/la
 ROLLING_BASE_REPOMD_SHA256="e4d0ff234e02971f6e124e9d1f53924e417f27626c70438556d13a255302f56f"
 
 ROLLING_UNIFIED_URL="https://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Unified/latest/repos/standard/packages/"
-ROLLING_UNIFIED_REPOMD_SHA256="28395fe927502e96a9bb93918db7ed9688d4d5b095f0caeeee11c2546c926bad"
+ROLLING_UNIFIED_REPOMD_SHA256="13a0db3afe440f0d464bec26cd6f16d749dc13abc8e5b540f839b0e608093613"
 
 # Track 1 — Tizen 10.0 Milestone (m10)
 M10_BASE_URL="https://download.tizen.org/releases/milestone/TIZEN/Tizen-10.0/Tizen-10.0-Base/latest/repos/standard/packages/"

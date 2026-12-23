@@ -72,18 +72,50 @@ create_from_root() {
     fi
     ensure_image
     echo "=== Creating disk image for '$t' from existing image-root (skipping download) ==="
-    "$ENGINE" run --rm --privileged \
+    "$ENGINE" run -i --rm --privileged \
         -v /dev:/dev \
         -v "$ROOT_DIR:/workspace:z" \
         "$IMAGE_NAME" \
-        bash -c "set -euo pipefail
-            if [ -d /usr/share/grub2 ]; then
-                mkdir -p '$root_dir/usr/share/grub2'
-                [ -f '$root_dir/usr/share/grub2/unicode.pf2' ] || cp -a /usr/share/grub2/unicode.pf2 '$root_dir/usr/share/grub2/'
-                [ -d '$root_dir/usr/share/grub2/x86_64-efi' ] || cp -a /usr/share/grub2/x86_64-efi '$root_dir/usr/share/grub2/'
-                [ -d '$root_dir/usr/share/grub2/i386-pc' ] || [ ! -d /usr/share/grub2/i386-pc ] || cp -a /usr/share/grub2/i386-pc '$root_dir/usr/share/grub2/'
-            fi
-            kiwi-ng --debug system create --root '$root_dir' --target-dir '$out'"
+        bash -s "$root_dir" "$out" <<'CREATEEOF'
+set -euo pipefail
+root_dir="$1"
+out="$2"
+if [ -d /usr/share/grub2 ]; then
+    mkdir -p "$root_dir/usr/share/grub2"
+    [ -f "$root_dir/usr/share/grub2/unicode.pf2" ] || cp -a /usr/share/grub2/unicode.pf2 "$root_dir/usr/share/grub2/"
+    [ -d "$root_dir/usr/share/grub2/x86_64-efi" ] || cp -a /usr/share/grub2/x86_64-efi "$root_dir/usr/share/grub2/"
+    [ -d "$root_dir/usr/share/grub2/i386-pc" ] || [ ! -d /usr/share/grub2/i386-pc ] || cp -a /usr/share/grub2/i386-pc "$root_dir/usr/share/grub2/"
+fi
+STUB_MKCONFIG=""
+cleanup_stub() {
+    [ -n "$STUB_MKCONFIG" ] && rm -f "$STUB_MKCONFIG" || true
+}
+trap cleanup_stub EXIT
+if [ ! -x "$root_dir/usr/sbin/grub2-mkconfig" ] && [ ! -x "$root_dir/usr/sbin/grub-mkconfig" ] && [ ! -x "$root_dir/usr/bin/grub2-mkconfig" ] && [ ! -x "$root_dir/usr/bin/grub-mkconfig" ]; then
+    # Tizen rootfs omits grub2-mkconfig; finalize-hybrid-image.sh writes the real grub.cfg and runs grub2-install.
+    mkdir -p "$root_dir/usr/sbin"
+    STUB_MKCONFIG="$root_dir/usr/sbin/grub2-mkconfig"
+    cat > "$STUB_MKCONFIG" <<'STUB'
+#!/bin/sh
+out=""
+while [ $# -gt 0 ]; do
+    if [ "$1" = "-o" ] && [ $# -ge 2 ]; then
+        out="$2"
+        shift 2
+    else
+        shift
+    fi
+done
+if [ -n "$out" ]; then
+    mkdir -p "$(dirname "$out")"
+    echo "# placeholder replaced by finalize-hybrid-image.sh" > "$out"
+fi
+exit 0
+STUB
+    chmod 0755 "$STUB_MKCONFIG"
+fi
+kiwi-ng --debug system create --root "$root_dir" --target-dir "$out"
+CREATEEOF
     echo "=== Run $SCRIPT_DIR/finalize-hybrid-image.sh $t to finalize QEMU/KVM .qcow2 ==="
 }
 
