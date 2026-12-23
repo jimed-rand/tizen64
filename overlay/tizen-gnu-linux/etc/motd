@@ -1,0 +1,4 @@
+Welcome to Tizen64 Experimental (Tizen GNU/Linux — Pure Tizen CLI/Server).
+  * WARNING: Default login credentials are active (local QEMU bring-up).
+  * Upgrade note: 'zypper dup' is disabled; use 'zypper up' or replace with a pinned image.
+  * Container bridge: run 'tizen64-box' or 'distrobox' to launch Debian/Alpine/Arch/Ubuntu sub-images.

@@ -1,0 +1,14 @@
+# Build artifacts & large images
+out/
+*.raw
+*.qcow2
+*.iso
+*.vmdk
+*.vmx
+*.log
+
+# Temp / editor files
+*.tmp
+*.swp
+*~
+.DS_Store

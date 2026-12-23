@@ -1,0 +1,4 @@
+Tizen64 Experimental (Tizen GNU/Linux) \n \l
+WARNING: Default credentials (tizen/tizen, root/tizen) are active for local QEMU bring-up.
+Change passwords with 'passwd' before exposing this system to any network.
+

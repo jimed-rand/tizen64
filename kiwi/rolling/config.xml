@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<image schemaversion="7.4" name="tizen64-exp-rolling">
+    <description type="system">
+        <author>Tizen64 Community (Unofficial)</author>
+        <contact>tizen64-experimental</contact>
+        <specification>Tizen64 Experimental — Track 2 (Tizen Rolling Snapshot), 100% Pure Tizen CLI/Server, ext4 32GB GPT, SMACK disabled</specification>
+    </description>
+
+    <preferences>
+        <version>10.0.0</version>
+        <packagemanager>zypper</packagemanager>
+        <rpm-check-signatures>false</rpm-check-signatures>
+        <locale>en_US</locale>
+        <keytable>us</keytable>
+        <timezone>UTC</timezone>
+
+        <!-- Primary VM output: 32 GB GPT hybrid (1 MB bios_grub + 512 MB ESP + 4 GB swap + ext4 /) -->
+        <type image="oem"
+              filesystem="ext4"
+              firmware="uefi"
+              gpt_hybrid_mbr="true"
+              format="qcow2"
+              initrd_system="none"
+              kernelcmdline="console=tty0 console=ttyS0,115200n8 rw security=none smack=0 ibt=off audit=0"
+              bootpartition="false"
+              efipartsize="512"
+              spare_part="0"
+              devicepersistency="by-uuid">
+            <bootloader name="systemd_boot"/>
+            <size unit="M">32768</size>
+            <oemconfig>
+                <oem-swap>true</oem-swap>
+                <oem-swapsize>4096</oem-swapsize>
+                <oem-resize>false</oem-resize>
+            </oemconfig>
+        </type>
+    </preferences>
+
+    <!-- 100% Pure Tizen Rolling Snapshot Repositories (ZERO external repos) -->
+    <!-- gpgcheck="false" approved for Phase 1: download.tizen.org provides no repomd.xml.asc/key -->
+    <repository type="rpm-md" alias="tizen-rolling-base" priority="10" package_gpgcheck="false" repository_gpgcheck="false">
+        <source path="https://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Base/latest/repos/standard/packages/"/>
+    </repository>
+    <repository type="rpm-md" alias="tizen-rolling-unified" priority="20" package_gpgcheck="false" repository_gpgcheck="false">
+        <source path="https://download.tizen.org/snapshots/TIZEN/Tizen/Tizen-Unified/latest/repos/standard/packages/"/>
+    </repository>
+
+    <users>
+        <user name="root" password="" home="/root" shell="/bin/bash" groups="root"/>
+        <user name="tizen" password="tizen" home="/home/tizen" shell="/bin/bash" groups="tizen"/>
+    </users>
+
+    <packages type="image">
+        <!-- Base OS & Init -->
+        <package name="filesystem"/>
+        <package name="tizen-release"/>
+        <package name="systemd"/>
+        <package name="systemd-boot"/>
+        <package name="dbus"/>
+        <package name="pam"/>
+        <package name="shadow-utils"/>
+        <package name="sudo"/>
+        <package name="ca-certificates"/>
+        <package name="ca-certificates-tizen"/>
+        <package name="tzdata"/>
+        <package name="kbd"/>
+
+        <!-- Kernel, Initrd & Firmware (Pure Tizen prebuilt only) -->
+        <package name="emulator-kernel"/>
+        <package name="initrd"/>
+        <package name="linux-firmware"/>
+
+        <!-- Package Manager (Pure zypper + rpm) -->
+        <package name="rpm"/>
+        <package name="zypper"/>
+        <package name="gpg2"/>
+
+        <!-- Container Stack (Pure Tizen Docker; Distrobox installed via upstream script in config.sh) -->
+        <package name="docker-engine"/>
+
+        <!-- Filesystems & Disk Tools (ext4 fallback; xfsprogs absent in Tizen 10) -->
+        <package name="e2fsprogs"/>
+        <package name="btrfs-progs"/>
+        <package name="dosfstools"/>
+        <package name="parted"/>
+        <package name="cryptsetup"/>
+
+        <!-- Networking (ConnMan fallback; NetworkManager absent in Tizen 10) -->
+        <package name="connman"/>
+        <package name="wpa_supplicant"/>
+        <package name="iw"/>
+        <package name="bluez"/>
+        <package name="iproute2"/>
+        <package name="iputils"/>
+        <package name="iptables"/>
+        <package name="net-tools"/>
+
+        <!-- Audio (Rolling has PipeWire 1.6 + PulseAudio 15) -->
+        <package name="pipewire"/>
+        <package name="pipewire-utils"/>
+        <package name="alsa-utils"/>
+
+        <!-- SSH & Core GNU/Linux CLI UX (vim explicitly excluded) -->
+        <package name="bash"/>
+        <package name="coreutils"/>
+        <package name="util-linux"/>
+        <package name="procps-ng"/>
+        <package name="findutils"/>
+        <package name="grep"/>
+        <package name="gawk"/>
+        <package name="sed"/>
+        <package name="diffutils"/>
+        <package name="patch"/>
+        <package name="less"/>
+        <package name="ncurses-utils"/>
+        <package name="file"/>
+        <package name="which"/>
+        <package name="ed"/>
+        <package name="openssh"/>
+        <package name="curl"/>
+        <package name="rsync"/>
+        <package name="jq"/>
+        <package name="bc"/>
+        <package name="usbutils"/>
+        <package name="lsof"/>
+        <package name="strace"/>
+        <package name="tcpdump"/>
+        <package name="man-db"/>
+        <package name="info"/>
+        <package name="tar"/>
+        <package name="gzip"/>
+        <package name="bzip2"/>
+        <package name="xz"/>
+        <package name="zstd"/>
+        <package name="zip"/>
+        <package name="unzip"/>
+        <package name="toybox"/>
+    </packages>
+
+    <packages type="bootstrap">
+        <package name="filesystem"/>
+        <package name="ca-certificates"/>
+        <package name="ca-certificates-tizen"/>
+        <package name="rpm"/>
+        <package name="zypper"/>
+        <package name="bash"/>
+        <package name="coreutils"/>
+    </packages>
+</image>

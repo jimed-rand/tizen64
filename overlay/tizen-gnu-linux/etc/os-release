@@ -1,0 +1,10 @@
+NAME="Tizen GNU/Linux"
+PRETTY_NAME="Tizen64 Experimental (Tizen GNU/Linux)"
+ID=tizen64
+ID_LIKE=tizen
+VERSION="10.0.0"
+VERSION_ID="10.0"
+HOME_URL="https://download.tizen.org/"
+BUG_REPORT_URL="https://download.tizen.org/"
+VARIANT="CLI/Server (Pure Tizen Track)"
+VARIANT_ID=server

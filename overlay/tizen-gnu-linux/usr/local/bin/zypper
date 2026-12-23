@@ -1,0 +1,15 @@
+#!/bin/sh
+# Tizen GNU/Linux compat: block `zypper dup` / `dist-upgrade`
+# (On Tizen repos, `zypper dup` falsely reinstalls identical RPM packages.)
+for arg in "$@"; do
+    case "$arg" in
+        -*) continue ;;
+        dup|dist-upgrade)
+            echo "ERROR: 'zypper $arg' is disabled on Tizen64 (it falsely reinstalls all identical packages)." >&2
+            echo "Use 'zypper up' (or 'zypper lu' to check updates), or replace with a newer pinned image." >&2
+            exit 1
+            ;;
+        *) break ;;
+    esac
+done
+exec /usr/bin/zypper "$@"

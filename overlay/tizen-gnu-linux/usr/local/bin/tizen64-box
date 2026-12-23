@@ -1,0 +1,44 @@
+#!/bin/sh
+# Tizen64 container-bridge helper: quickly create or enter common GNU/Linux sub-images via Distrobox/Docker.
+set -eu
+
+usage() {
+    cat <<'EOF'
+Usage: tizen64-box <command> [name]
+
+Commands:
+  debian [name]   Create/enter a Debian stable box  (default name: debian)
+  alpine [name]   Create/enter an Alpine latest box (default name: alpine)
+  arch   [name]   Create/enter an Arch Linux box    (default name: arch)
+  ubuntu [name]   Create/enter an Ubuntu LTS box    (default name: ubuntu)
+  list            List existing Distrobox containers
+  enter <name>    Enter an existing box
+  rm <name>       Remove an existing box
+EOF
+}
+
+if ! command -v distrobox >/dev/null 2>&1; then
+    echo "ERROR: distrobox not found in PATH (/usr/local/bin/distrobox)." >&2
+    exit 1
+fi
+
+cmd="${1:-}"
+case "$cmd" in
+    debian) name="${2:-debian}"; image="docker.io/library/debian:stable" ;;
+    alpine) name="${2:-alpine}"; image="docker.io/library/alpine:latest" ;;
+    arch)   name="${2:-arch}";   image="docker.io/library/archlinux:latest" ;;
+    ubuntu) name="${2:-ubuntu}"; image="docker.io/library/ubuntu:lts" ;;
+    list)   exec distrobox list ;;
+    enter)  [ -n "${2:-}" ] || { usage; exit 1; }; exec distrobox enter "$2" ;;
+    rm)     [ -n "${2:-}" ] || { usage; exit 1; }; exec distrobox rm "$2" ;;
+    ""|-h|--help|help) usage; exit 0 ;;
+    *) echo "ERROR: Unknown command '$cmd'" >&2; usage; exit 1 ;;
+esac
+
+if distrobox list --no-color 2>/dev/null | awk -F'|' '{gsub(/^ +| +$/, "", $2); print $2}' | grep -qx "$name"; then
+    exec distrobox enter "$name"
+else
+    echo "Creating Tizen64 sub-image '$name' ($image)..."
+    distrobox create --name "$name" --image "$image" --yes
+    exec distrobox enter "$name"
+fi

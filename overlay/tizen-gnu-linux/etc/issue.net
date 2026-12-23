@@ -1,0 +1,2 @@
+WARNING: Tizen64 Experimental — default credentials (tizen/tizen, root/tizen) are enabled for local QEMU bring-up.
+Change passwords immediately before exposing SSH to any untrusted network.
