@@ -28,6 +28,7 @@ permissions:
 
 env:
   TIZEN64_BUILDER_IMAGE: tizen64-exp-builder:latest
+  CONTAINER_ENGINE: docker
 
 jobs:
   build-and-release:

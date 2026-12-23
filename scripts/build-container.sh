@@ -6,7 +6,9 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 IMAGE_NAME="${TIZEN64_BUILDER_IMAGE:-tizen64-exp-builder:latest}"
 
-if command -v podman >/dev/null 2>&1; then
+if [ -n "${CONTAINER_ENGINE:-}" ]; then
+    ENGINE="$CONTAINER_ENGINE"
+elif command -v podman >/dev/null 2>&1; then
     ENGINE=podman
 elif command -v docker >/dev/null 2>&1; then
     ENGINE=docker

@@ -19,8 +19,19 @@ fi
 RAW_BASE="$(basename "$RAW_FILE")"
 CONTAINER_RAW="/workspace/out/$TRACK/$RAW_BASE"
 
-echo "=== Finalizing QEMU/KVM image ($TRACK) on $RAW_BASE ==="
-docker run -i --rm --privileged \
+if [ -n "${CONTAINER_ENGINE:-}" ]; then
+    ENGINE="$CONTAINER_ENGINE"
+elif command -v podman >/dev/null 2>&1; then
+    ENGINE=podman
+elif command -v docker >/dev/null 2>&1; then
+    ENGINE=docker
+else
+    echo "ERROR: Neither podman nor docker found in PATH." >&2
+    exit 1
+fi
+
+echo "=== Finalizing QEMU/KVM image ($TRACK) on $RAW_BASE ($ENGINE) ==="
+"$ENGINE" run -i --rm --privileged \
     -v /dev:/dev \
     -v "$ROOT_DIR:/workspace:z" \
     "$IMAGE_NAME" \
