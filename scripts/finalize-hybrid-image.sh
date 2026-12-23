@@ -35,10 +35,12 @@ echo "=== Finalizing QEMU/KVM image ($TRACK) on $RAW_BASE ($ENGINE) ==="
     -v /dev:/dev \
     -v "$ROOT_DIR:/workspace:z" \
     "$IMAGE_NAME" \
-    bash -s "$CONTAINER_RAW" "$TRACK" <<'EOF'
+    bash -s "$CONTAINER_RAW" "$TRACK" "$(id -u)" "$(id -g)" <<'EOF'
 set -euo pipefail
 RAW="$1"
 TRACK="$2"
+HOST_UID="$3"
+HOST_GID="$4"
 MNT="/mnt/tizen64"
 mkdir -p "$MNT"
 
@@ -316,13 +318,17 @@ fi
 
 sync
 echo "=== GRUB2 installation complete! ==="
+cleanup
+trap - EXIT
+
+QCOW2="${RAW%.raw}.qcow2"
+echo "=== Converting $(basename "$RAW") -> $(basename "$QCOW2") ==="
+rm -f "$QCOW2"
+qemu-img convert -f raw -O qcow2 "$RAW" "$QCOW2"
+chown "$HOST_UID:$HOST_GID" "$QCOW2" 2>/dev/null || true
+chmod 0644 "$QCOW2" 2>/dev/null || true
 EOF
 
-# Convert .raw -> .qcow2 (QEMU/KVM only; VMware .vmdk/.vmx removed per locked plan)
 QCOW2="${RAW_FILE%.raw}.qcow2"
-
-echo "=== Converting $RAW_BASE -> $(basename "$QCOW2") ==="
-qemu-img convert -f raw -O qcow2 "$RAW_FILE" "$QCOW2"
-
 ls -lh "$QCOW2"
 echo "=== DONE! ==="
