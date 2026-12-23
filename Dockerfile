@@ -30,6 +30,7 @@ RUN zypper --non-interactive refresh && \
       rsync \
       cpio \
       bc \
+      binutils \
       device-mapper \
       e2fsprogs-devel \
     && zypper clean --all
