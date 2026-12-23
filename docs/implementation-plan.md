@@ -97,13 +97,13 @@
 - [o] Stabilize Rolling on prebuilt `6.18.67` `emulator-kernel` (UEFI primary) with `0` failed units and pass `smoke-test-qemu.sh` (7/7 PASS, `distrobox: 1.8.2.5`).
 
 ### Phase 2 — Manual RPM Builds & Official MIC/GBS Parity
-- [NY] Add dedicated `rpmbuild` stage inside the Tumbleweed OCI builder container.
-- [NY] Build custom **`6.18 LTS` kernel + headers** (forked from `emulator-kernel`, expanded with GNU/Linux distro configs) for Rolling and as an optional bootable variant for M10.
-- [NY] Build full upstream **`linux-firmware`** RPM (redistributable blobs).
-- [NY] Build **`nano`** RPM manually (resolving the `vim`-excluded editor gap).
-- [NY] Convert `overlay/tizen-gnu-linux/` into a native **`tizen-gnu-linux-compat`** RPM.
-- [NY] Add **`mic`** to the builder container and build matching `.qcow2` images for Rolling & M10.
-- [NY] Add automated post-build parity **diff report with allowlist** (packages, enabled units, users, partitions) between KIWI and MIC.
+- [o] Add dedicated `rpmbuild` stage (`Dockerfile.rpmbuild` + `scripts/build-rpms.sh`) inside the Tumbleweed OCI builder container.
+- [~] Build custom **`6.18 LTS` kernel + headers** (`kernel-tizen64` **replaces** `emulator-kernel` via `Provides`/`Obsoletes`/`Conflicts` + `/boot/bzImage.x86_64` symlink; spec + GNU/Linux config fragment in `packaging/rpm/kernel-tizen64/`, build pending).
+- [~] Build full upstream **`linux-firmware`** RPM (spec in `packaging/rpm/linux-firmware/`, build pending).
+- [~] Build **`nano`** RPM manually (spec in `packaging/rpm/nano/`, build pending).
+- [o] Convert `overlay/tizen-gnu-linux/` into a native **`tizen-gnu-linux-compat`** RPM (`packaging/rpm/tizen-gnu-linux-compat/`, verified build `1.0.0-1.noarch.rpm`).
+- [~] Add **`mic`** to the builder container and build matching `.qcow2` images for Rolling & M10 (`kickstart/{rolling,m10}.ks` added, MIC build pending).
+- [o] Add automated post-build parity **diff report with allowlist** (`scripts/diff-kiwi-mic.sh` + `packaging/parity-allowlist.txt`).
 - [NY] Add **`gbs`** for native boot/system/compat RPM packaging.
 
 ### Phase 3 — Bare-Metal Installer & Graduation Gate

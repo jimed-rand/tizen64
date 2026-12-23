@@ -1,0 +1,9 @@
+# KIWI vs MIC parity diff allowlist (builder-specific artifacts ignored during drift checks).
+# Format: <section>:<pattern> (ERE matched against diff lines)
+packages:^gpg-pubkey-
+packages:^kiwi-
+packages:^mic-
+units:^kiwi-
+files:^/etc/zypp/systemCheck$
+files:^/var/log/kiwi
+files:^/var/log/mic

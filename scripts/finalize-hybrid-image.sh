@@ -266,24 +266,18 @@ UUID=$EFI_UUID   /boot/efi  vfat  umask=0077        0 2
 UUID=$SWAP_UUID  none       swap  sw                0 0
 FSTAB
 
-# Write grub.cfg (both default SMACK-disabled & optional SMACK-enforcing toggle)
+# Write single-entry grub.cfg (SMACK disabled/removed — no boot toggle menu)
 mkdir -p "$MNT/boot/grub2" "$MNT/boot/grub" "$MNT/boot/efi/EFI/BOOT"
 GRUB_CFG="$(cat <<CFG
-set timeout=5
+set timeout=3
 set default=0
 serial --unit=0 --speed=115200
 terminal_input console serial
 terminal_output console serial
 
-menuentry "Tizen64 Experimental ($TRACK) — SMACK Disabled (Default)" {
+menuentry "Tizen64 ($TRACK)" {
     search --no-floppy --fs-uuid --set=root $ROOT_UUID
     linux $KERNEL_REL root=UUID=$ROOT_UUID rw init=/sbin/tizen64-init systemd.unified_cgroup_hierarchy=0 console=tty0 console=ttyS0,115200n8 security=none smack=0 ibt=off audit=0
-$INITRD_LINE
-}
-
-menuentry "Tizen64 Experimental ($TRACK) — SMACK Enabled (Testing)" {
-    search --no-floppy --fs-uuid --set=root $ROOT_UUID
-    linux $KERNEL_REL root=UUID=$ROOT_UUID rw init=/sbin/tizen64-init systemd.unified_cgroup_hierarchy=0 console=tty0 console=ttyS0,115200n8 security=smack ibt=off audit=0
 $INITRD_LINE
 }
 CFG

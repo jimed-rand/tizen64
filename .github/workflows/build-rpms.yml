@@ -1,0 +1,76 @@
+name: Build Phase 2 RPMs
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "RPM package to build"
+        required: true
+        default: "compat"
+        type: choice
+        options:
+          - compat
+          - nano
+          - linux-firmware
+          - kernel
+          - all
+  push:
+    paths:
+      - "Dockerfile.rpmbuild"
+      - "packaging/rpm/**"
+      - "scripts/build-rpms.sh"
+      - ".github/workflows/build-rpms.yml"
+
+permissions:
+  contents: read
+
+env:
+  TIZEN64_RPMBUILD_IMAGE: tizen64-rpmbuild:latest
+  CONTAINER_ENGINE: docker
+
+jobs:
+  build-rpm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        pkg: >-
+          ${{
+            (github.event_name == 'workflow_dispatch' && github.event.inputs.package == 'all')
+              && fromJSON('["compat","nano","linux-firmware","kernel"]')
+              || (github.event_name == 'workflow_dispatch')
+              && fromJSON(format('["{0}"]', github.event.inputs.package))
+              || fromJSON('["compat"]')
+          }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          sudo docker system prune -af || true
+          df -h
+
+      - name: Build rpmbuild OCI container (openSUSE Tumbleweed)
+        run: ./scripts/build-rpms.sh container
+
+      - name: Build RPM (${{ matrix.pkg }})
+        run: ./scripts/build-rpms.sh "${{ matrix.pkg }}"
+
+      - name: Inspect built RPM artifacts
+        run: |
+          ls -lh out/rpms/
+          for r in out/rpms/*.rpm; do
+            echo "--- $r ---"
+            rpm -qpi "$r" 2>/dev/null || true
+          done
+
+      - name: Upload RPM artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: tizen64-rpm-${{ matrix.pkg }}
+          path: out/rpms/*.rpm
+          retention-days: 30

@@ -1,0 +1,46 @@
+# Tizen64 Phase 2 — Dedicated rpmbuild OCI container (openSUSE Tumbleweed)
+# Used strictly for manual neutral RPM builds:
+#   - tizen-gnu-linux-compat (packages overlay/tizen-gnu-linux/)
+#   - nano                   (resolves vim-excluded editor gap)
+#   - linux-firmware         (full upstream redistributable blobs)
+#   - kernel-tizen64         (custom 6.18 LTS kernel + headers)
+# NOTE: No external distro repos are ever added to target Tizen images.
+FROM registry.opensuse.org/opensuse/tumbleweed:latest
+
+RUN zypper --non-interactive refresh && \
+    zypper --non-interactive install --no-recommends \
+      rpm-build \
+      rpmdevtools \
+      rpmlint \
+      gcc \
+      make \
+      patch \
+      binutils \
+      bison \
+      flex \
+      bc \
+      cpio \
+      tar \
+      gzip \
+      xz \
+      zstd \
+      findutils \
+      which \
+      perl \
+      python3 \
+      git \
+      curl \
+      ca-certificates \
+      pkgconf-pkg-config \
+      ncurses-devel \
+      libelf-devel \
+      libopenssl-devel \
+      dwarves \
+      rsync \
+    && zypper clean --all
+
+ENV RPMBUILD_TOPDIR=/root/rpmbuild
+RUN mkdir -p /root/rpmbuild/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
+
+WORKDIR /workspace
+CMD ["/bin/bash"]
