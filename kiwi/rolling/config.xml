@@ -26,7 +26,7 @@
               efipartsize="512"
               spare_part="0"
               devicepersistency="by-uuid">
-            <bootloader name="systemd_boot"/>
+            <bootloader name="grub2"/>
             <size unit="M">32768</size>
             <oemconfig>
                 <oem-swap>true</oem-swap>

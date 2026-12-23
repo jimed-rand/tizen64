@@ -87,12 +87,10 @@ if [ -d /usr/share/grub2 ]; then
     [ -d "$root_dir/usr/share/grub2/i386-pc" ] || [ ! -d /usr/share/grub2/i386-pc ] || cp -a /usr/share/grub2/i386-pc "$root_dir/usr/share/grub2/"
 fi
 STUB_MKCONFIG=""
-STUB_BOOTCTL=""
+STUB_GRUB_INSTALL=""
 cleanup_stub() {
     [ -n "$STUB_MKCONFIG" ] && rm -f "$STUB_MKCONFIG" || true
-    if [ -n "$STUB_BOOTCTL" ] && [ -f "$STUB_BOOTCTL.orig" ]; then
-        mv "$STUB_BOOTCTL.orig" "$STUB_BOOTCTL"
-    fi
+    [ -n "$STUB_GRUB_INSTALL" ] && rm -f "$STUB_GRUB_INSTALL" || true
 }
 trap cleanup_stub EXIT
 if [ ! -x "$root_dir/usr/sbin/grub2-mkconfig" ] && [ ! -x "$root_dir/usr/sbin/grub-mkconfig" ] && [ ! -x "$root_dir/usr/bin/grub2-mkconfig" ] && [ ! -x "$root_dir/usr/bin/grub-mkconfig" ]; then
@@ -118,30 +116,15 @@ exit 0
 STUB
     chmod 0755 "$STUB_MKCONFIG"
 fi
-if [ -x "$root_dir/usr/bin/bootctl" ] && ! chroot "$root_dir" /usr/bin/bootctl --help 2>&1 | grep -q -- '--entry-token'; then
-    # Older Tizen bootctl lacks --entry-token passed by newer kiwi-ng; wrap it and restore after create.
-    mv "$root_dir/usr/bin/bootctl" "$root_dir/usr/bin/bootctl.orig"
-    STUB_BOOTCTL="$root_dir/usr/bin/bootctl"
-    cat > "$STUB_BOOTCTL" <<'BOOTCTL'
+if [ ! -x "$root_dir/usr/sbin/grub2-install" ] && [ ! -x "$root_dir/usr/sbin/grub-install" ] && [ ! -x "$root_dir/usr/bin/grub2-install" ] && [ ! -x "$root_dir/usr/bin/grub-install" ]; then
+    # Tizen rootfs omits grub2-install; finalize-hybrid-image.sh installs GRUB2 from the builder container.
+    mkdir -p "$root_dir/usr/sbin"
+    STUB_GRUB_INSTALL="$root_dir/usr/sbin/grub2-install"
+    cat > "$STUB_GRUB_INSTALL" <<'STUB'
 #!/bin/sh
-set -- $(
-    skip=0
-    for a in "$@"; do
-        if [ "$skip" -eq 1 ]; then
-            skip=0
-            continue
-        fi
-        if [ "$a" = "--entry-token" ]; then
-            skip=1
-            continue
-        fi
-        printf '%s\n' "$a"
-    done
-)
-/usr/bin/bootctl.orig "$@" || true
 exit 0
-BOOTCTL
-    chmod 0755 "$STUB_BOOTCTL"
+STUB
+    chmod 0755 "$STUB_GRUB_INSTALL"
 fi
 kiwi-ng --debug system create --root "$root_dir" --target-dir "$out"
 CREATEEOF
