@@ -57,8 +57,13 @@ P_EFI="${LOOP}p2"
 P_SWAP="${LOOP}p3"
 P_ROOT="${LOOP}p4"
 
-# Ensure device nodes exist
+# Ensure partition device nodes exist (wait briefly for udev/kernel partition scan)
+partprobe "$LOOP" 2>/dev/null || true
 for p in "$P_EFI" "$P_SWAP" "$P_ROOT"; do
+    for _ in $(seq 1 20); do
+        [ -b "$p" ] && break
+        sleep 0.25
+    done
     if [ ! -b "$p" ]; then
         echo "ERROR: Missing partition device $p" >&2
         exit 1
