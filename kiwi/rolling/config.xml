@@ -98,6 +98,10 @@
         <package name="NetworkManager"/>
         <package name="grub2"/>
         <package name="dracut"/>
+        <package name="appstream"/>
+        <package name="ostree"/>
+        <package name="xdg-dbus-proxy"/>
+        <package name="flatpak"/>
 
         <!-- Package Manager (Pure zypper + rpm) -->
         <package name="rpm"/>

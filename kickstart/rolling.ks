@@ -57,6 +57,10 @@ ModemManager
 NetworkManager
 grub2
 dracut
+appstream
+ostree
+xdg-dbus-proxy
+flatpak
 rpm
 zypper
 gpg2

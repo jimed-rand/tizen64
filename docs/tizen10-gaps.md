@@ -27,4 +27,4 @@ These were the verified discrepancies between the initial Tizen64 plan and offic
 | **Snapshots** | `snapper` missing on both tracks. | Added **`snapper 0.12.0`** RPM spec alongside `btrfs-progs`. | **Spec Added** |
 | **Alternative LSMs** | `apparmor` and `selinux` missing; only `smack 1.3.1` exists. | `kernel-tizen64` disables SMACK (`# CONFIG_SECURITY_SMACK is not set`) and drops `security=none smack=0` from `grub.cfg`. Alternative LSMs deferred. | **Deferred** |
 | **Split SSH package** | No `openssh-server` subpackage. | Monolithic `openssh` installed on both tracks with `sshd` enabled + warning banner via `tizen-gnu-linux-compat`. | **Mitigated** |
-| **Flatpak** | `flatpak` not packaged in Tizen 10. | `bubblewrap`, `fuse`, `squashfs`, `docker-engine`, `distrobox`, and `tizen64-box` cover container/AppImage workflows; native `flatpak` deferred (CLI-only edition). | **Deferred** |
+| **Flatpak** | `flatpak` not packaged in Tizen 10. | Added **`appstream`**, **`ostree`**, **`xdg-dbus-proxy`**, and **`flatpak 1.16.0`** RPM specs (`./scripts/build-rpms.sh --track <track> flatpak-stack`) alongside `bubblewrap`, `fuse`, and `squashfs`. | **Spec Added** |

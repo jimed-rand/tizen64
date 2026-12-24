@@ -64,6 +64,17 @@ RUN (zypper --non-interactive refresh || (sleep 3 && zypper --non-interactive re
       newt-devel \
       xz-devel \
       libkmod-devel \
+      gperf \
+      itstool \
+      libyaml-devel \
+      libzstd-devel \
+      libarchive-devel \
+      libgpgme-devel \
+      libseccomp-devel \
+      fuse3-devel \
+      e2fsprogs-devel \
+      bubblewrap \
+      python3-pyparsing \
       dwarves \
       rsync \
       createrepo_c \
