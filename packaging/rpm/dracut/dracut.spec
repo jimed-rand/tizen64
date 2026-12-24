@@ -9,7 +9,7 @@ URL:            https://github.com/dracut-ng/dracut-ng
 Source0:        https://github.com/dracut-ng/dracut-ng/archive/refs/tags/%{version}.tar.gz
 
 BuildRequires:  gcc
-BuildRequires:  kmod-devel
+BuildRequires:  libkmod-devel
 BuildRequires:  make
 BuildRequires:  pkgconf-pkg-config
 

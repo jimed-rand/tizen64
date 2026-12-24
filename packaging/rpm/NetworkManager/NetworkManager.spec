@@ -11,7 +11,7 @@ Source0:        https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/a
 BuildRequires:  dbus-1-devel
 BuildRequires:  gcc
 BuildRequires:  glib2-devel
-BuildRequires:  gnutls-devel
+BuildRequires:  libgnutls-devel
 BuildRequires:  jansson-devel
 BuildRequires:  libcurl-devel
 BuildRequires:  libndp-devel
