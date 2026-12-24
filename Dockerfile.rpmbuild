@@ -54,6 +54,8 @@ RUN rm -f /etc/zypp/repos.d/*.repo && \
       liburcu-devel \
       libinih-devel \
       boost-devel \
+      libbtrfs-devel \
+      libbtrfsutil-devel \
       libacl-devel \
       libxml2-devel \
       zlib-devel \

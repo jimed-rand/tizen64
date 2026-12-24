@@ -30,7 +30,7 @@ Built for Tizen64 Phase 2 to fill the snapshot gap alongside btrfs-progs.
 
 %build
 autoreconf -fi
-%configure --disable-doc --disable-zypp --disable-pam --disable-ext4
+%configure --disable-doc --disable-zypp --disable-pam --disable-ext4 --disable-btrfs-quota
 %make_build
 
 %install
