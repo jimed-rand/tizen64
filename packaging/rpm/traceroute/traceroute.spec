@@ -24,6 +24,7 @@ make -j"$(nproc)"
 %install
 rm -rf %{buildroot}
 make prefix=/usr DESTDIR=%{buildroot} install
+ln -sf traceroute %{buildroot}%{_bindir}/traceroute6
 
 %files
 %license COPYING COPYING.LIB
