@@ -21,7 +21,7 @@
               gpt_hybrid_mbr="true"
               format="qcow2"
               initrd_system="none"
-              kernelcmdline="console=tty0 console=ttyS0,115200n8 rw security=none smack=0 ibt=off audit=0"
+              kernelcmdline="console=tty0 console=ttyS0,115200n8 rw ibt=off audit=0"
               bootpartition="false"
               efipartsize="512"
               spare_part="0"
@@ -36,6 +36,10 @@
         </type>
     </preferences>
 
+    <!-- Local Phase 2 RPM repo (stripped from /etc/zypp/repos.d/ at finalize time) -->
+    <repository type="rpm-md" alias="tizen64-local" priority="1" package_gpgcheck="false" repository_gpgcheck="false">
+        <source path="dir:///workspace/out/rpms/repo/rolling/"/>
+    </repository>
     <!-- 100% Pure Tizen Rolling Snapshot Repositories (ZERO external repos) -->
     <!-- gpgcheck="false" approved for Phase 1: download.tizen.org provides no repomd.xml.asc/key -->
     <repository type="rpm-md" alias="tizen-rolling-base" priority="10" package_gpgcheck="false" repository_gpgcheck="false">
@@ -65,10 +69,26 @@
         <package name="tzdata"/>
         <package name="kbd"/>
 
-        <!-- Kernel, Initrd & Firmware (Pure Tizen prebuilt only) -->
-        <package name="emulator-kernel"/>
+        <!-- Kernel, Initrd & Firmware (custom 6.18.67-tizen64 replaces emulator-kernel) -->
+        <package name="kernel-tizen64"/>
+        <package name="kernel-tizen64-headers"/>
         <package name="initrd"/>
         <package name="linux-firmware"/>
+        <package name="tizen-gnu-linux-compat"/>
+        <package name="nano"/>
+        <package name="htop"/>
+        <package name="fastfetch"/>
+        <package name="micro"/>
+        <package name="git"/>
+        <package name="wget"/>
+        <package name="tmux"/>
+        <package name="tree"/>
+        <package name="pciutils"/>
+        <package name="gptfdisk"/>
+        <package name="ncdu"/>
+        <package name="traceroute"/>
+        <package name="xfsprogs"/>
+        <package name="snapper"/>
 
         <!-- Package Manager (Pure zypper + rpm) -->
         <package name="rpm"/>

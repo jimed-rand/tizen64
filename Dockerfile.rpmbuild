@@ -13,7 +13,16 @@ RUN (zypper --non-interactive refresh || (sleep 3 && zypper --non-interactive re
       rpmdevtools \
       rpmlint \
       gcc \
+      gcc-c++ \
       make \
+      cmake \
+      meson \
+      ninja \
+      go \
+      autoconf \
+      automake \
+      libtool \
+      gettext-tools \
       patch \
       binutils \
       bison \
@@ -35,8 +44,20 @@ RUN (zypper --non-interactive refresh || (sleep 3 && zypper --non-interactive re
       ncurses-devel \
       libelf-devel \
       libopenssl-devel \
+      libcurl-devel \
+      libevent-devel \
+      libuuid-devel \
+      libblkid-devel \
+      liburcu-devel \
+      libacl-devel \
+      libxml2-devel \
+      zlib-devel \
+      popt-devel \
+      dbus-1-devel \
+      systemd-devel \
       dwarves \
       rsync \
+      createrepo_c \
     && zypper clean --all
 
 ENV RPMBUILD_TOPDIR=/root/rpmbuild

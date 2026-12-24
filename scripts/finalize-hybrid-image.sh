@@ -109,50 +109,20 @@ exec /lib/systemd/systemd "$@"
 INITSH
 chmod 0755 "$MNT/sbin/tizen64-init"
 
-# Apply shared Tizen GNU/Linux compatibility overlay (shared by KIWI and future MIC builds)
-OVERLAY_DIR="/workspace/overlay/tizen-gnu-linux"
-if [ -d "$OVERLAY_DIR" ]; then
-    echo "--- Applying shared overlay: $OVERLAY_DIR ---"
-    # Tizen symlinks /etc/docker -> /opt/etc/docker; ensure target exists so files follow it
-    if [ -L "$MNT/etc/docker" ]; then
-        DOCKER_LINK_TARGET="$(readlink "$MNT/etc/docker")"
-        case "$DOCKER_LINK_TARGET" in
-            /*) mkdir -p "$MNT$DOCKER_LINK_TARGET" ;;
-            *)  mkdir -p "$MNT/etc/$DOCKER_LINK_TARGET" ;;
-        esac
-    fi
-    # Replace symlinked /etc/resolv.conf with a static file for QEMU/SLIRP
-    rm -f "$MNT/etc/resolv.conf"
-    # Copy file-by-file with root:root ownership (handles Tizen's /etc/docker -> /opt/etc/docker symlink)
-    (cd "$OVERLAY_DIR" && find . -type f | sort) | while IFS= read -r rel; do
-        rel="${rel#./}"
-        dest="$MNT/$rel"
-        case "$rel" in
-            etc/docker/*)
-                if [ -L "$MNT/etc/docker" ]; then
-                    target="$(readlink "$MNT/etc/docker")"
-                    sub="${rel#etc/docker/}"
-                    case "$target" in
-                        /*) dest="$MNT$target/$sub" ;;
-                        *)  dest="$MNT/etc/$target/$sub" ;;
-                    esac
-                fi
-                ;;
-        esac
-        mkdir -p "$(dirname "$dest")"
-        mode="0644"
-        case "$rel" in
-            usr/local/bin/*) mode="0755" ;;
-            etc/sudoers.d/*) mode="0440" ;;
-        esac
-        install -o 0 -g 0 -m "$mode" "$OVERLAY_DIR/$rel" "$dest"
-    done
-    # Ensure /etc/ssh and /etc/ssh/sshd_config.d are root:root owned
-    chown 0:0 "$MNT/etc/ssh" "$MNT/etc/ssh/sshd_config.d" 2>/dev/null || true
-else
-    echo "ERROR: Missing shared overlay directory: $OVERLAY_DIR" >&2
+# Verify tizen-gnu-linux-compat RPM replaced the manual overlay copy (Q9).
+if ! rpm --root "$MNT" -q tizen-gnu-linux-compat >/dev/null 2>&1; then
+    echo "ERROR: tizen-gnu-linux-compat RPM is not installed in image root." >&2
     exit 1
 fi
+# Ensure /etc/resolv.conf is a static file for QEMU/SLIRP if symlinked.
+if [ -L "$MNT/etc/resolv.conf" ]; then
+    rm -f "$MNT/etc/resolv.conf"
+    printf 'nameserver 10.0.2.3\nnameserver 1.1.1.1\n' > "$MNT/etc/resolv.conf"
+fi
+# Ensure /etc/ssh and /etc/ssh/sshd_config.d are root:root owned
+chown 0:0 "$MNT/etc/ssh" "$MNT/etc/ssh/sshd_config.d" 2>/dev/null || true
+# Strip build-time local RPM repo so target images only list download.tizen.org (Q1).
+rm -f "$MNT/etc/zypp/repos.d/tizen64-local.repo"
 
 # Default timezone -> UTC
 if [ -f "$MNT/usr/share/zoneinfo/UTC" ]; then
@@ -266,7 +236,7 @@ UUID=$EFI_UUID   /boot/efi  vfat  umask=0077        0 2
 UUID=$SWAP_UUID  none       swap  sw                0 0
 FSTAB
 
-# Write single-entry grub.cfg (SMACK disabled/removed — no boot toggle menu)
+# Write single-entry grub.cfg (kernel-tizen64 builds without SMACK; no boot toggle or smack cmdline flags)
 mkdir -p "$MNT/boot/grub2" "$MNT/boot/grub" "$MNT/boot/efi/EFI/BOOT"
 GRUB_CFG="$(cat <<CFG
 set timeout=3
@@ -277,7 +247,7 @@ terminal_output console serial
 
 menuentry "Tizen64 ($TRACK)" {
     search --no-floppy --fs-uuid --set=root $ROOT_UUID
-    linux $KERNEL_REL root=UUID=$ROOT_UUID rw init=/sbin/tizen64-init systemd.unified_cgroup_hierarchy=0 console=tty0 console=ttyS0,115200n8 security=none smack=0 ibt=off audit=0
+    linux $KERNEL_REL root=UUID=$ROOT_UUID rw init=/sbin/tizen64-init systemd.unified_cgroup_hierarchy=0 console=tty0 console=ttyS0,115200n8 ibt=off audit=0
 $INITRD_LINE
 }
 CFG

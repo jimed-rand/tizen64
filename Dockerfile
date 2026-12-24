@@ -31,6 +31,7 @@ RUN zypper --non-interactive refresh && \
       cpio \
       bc \
       binutils \
+      createrepo_c \
       device-mapper \
       e2fsprogs-devel \
     && zypper clean --all

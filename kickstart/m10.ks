@@ -10,10 +10,11 @@ part /boot/efi --size=512 --ondisk=sda --fstype=vfat
 part swap --size=4096 --ondisk=sda
 part / --size=27500 --ondisk=sda --fstype=ext4
 
+repo --name=tizen64-local --baseurl=file:///workspace/out/rpms/repo/m10/ --priority=1
 repo --name=tizen-10-base --baseurl=https://download.tizen.org/releases/milestone/TIZEN/Tizen-10.0/Tizen-10.0-Base/latest/repos/standard/packages/ --ssl_verify=yes
 repo --name=tizen-10-unified --baseurl=https://download.tizen.org/releases/milestone/TIZEN/Tizen-10.0/Tizen-10.0-Unified/latest/repos/standard/packages/ --ssl_verify=yes
 
-bootloader --append="console=tty0 console=ttyS0,115200n8 rw security=none smack=0"
+bootloader --append="console=tty0 console=ttyS0,115200n8 rw ibt=off audit=0"
 
 %packages
 filesystem
@@ -27,9 +28,25 @@ ca-certificates
 ca-certificates-tizen
 tzdata
 kbd
-emulator-kernel
+kernel-tizen64
+kernel-tizen64-headers
 initrd
 linux-firmware
+tizen-gnu-linux-compat
+nano
+htop
+fastfetch
+micro
+git
+wget
+tmux
+tree
+pciutils
+gptfdisk
+ncdu
+traceroute
+xfsprogs
+snapper
 rpm
 zypper
 gpg2

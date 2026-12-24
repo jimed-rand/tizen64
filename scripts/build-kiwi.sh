@@ -50,6 +50,10 @@ build_one() {
         "$SCRIPT_DIR/verify-repos.sh" "$t"
     fi
     ensure_image
+    if [ ! -f "$ROOT_DIR/out/rpms/repo/$t/repodata/repomd.xml" ]; then
+        echo "=== Indexing local RPM repo for '$t' ==="
+        "$SCRIPT_DIR/build-local-repo.sh" "$t"
+    fi
     mkdir -p "$ROOT_DIR/out/$t/build"
     echo "=== Preparing rootfs for track '$t' with $ENGINE ($IMAGE_NAME) ==="
     echo "=== (KIWI stops after chroot/rootfs; bootloader & .qcow2 are handled by finalize-hybrid-image.sh) ==="

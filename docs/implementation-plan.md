@@ -1,10 +1,15 @@
 # Tizen64 Experimental Implementation Plan (100% Pure Tizen — CLI/Server Edition)
 
 > **Project Name:** **Tizen64 (Experimental — Pure Tizen Track)**
+
 > **Status:** Locked v3 (updated from 20-question next-plan review, Dec 2026)
+
 > **Canonical Path:** `$HOME/Git/tizen64/docs/implementation-plan.md` *(mirrored to `$HOME/tizen64-implementation-plan.md`)*
+
 > **Target:** Unofficial, FOSS-focused, mutable, **CLI-first (no GUI)** `x86_64` PC/server-like distribution built **100% from official Tizen repositories** (`download.tizen.org`) with **"Tizen GNU/Linux"** compatibility — **QEMU/KVM only**, zero external distro repos.
+
 > **Tracks:** **Rolling Snapshot** (primary dev, `tizen64-rolling-YYYYMMDD`, `kernel 6.18.67` -> custom `6.18 LTS`) + **Tizen 10.0 Milestone (`m10`)** (frozen legacy-stable fallback, `tizen64-m10-v0.x`, `kernel 4.4.35` + optional custom `6.18 LTS` variant) — future `tizen11/` track once official URLs + bootable kernel/`systemd` exist.
+
 > **Priority:** Stability, pure-Tizen reproducibility, clean single-builder parity (KIWI-accelerated vs. official MIC/GBS), zero failed `systemd` units, and documented gaps with no silent hacks.
 
 ---
@@ -96,12 +101,16 @@
 - [NY] Verify and document `docker-engine` (`overlay2`/cgroup/seccomp/live-restore) behavior and `4.4.35` limits on M10.
 - [o] Stabilize Rolling on prebuilt `6.18.67` `emulator-kernel` (UEFI primary) with `0` failed units and pass `smoke-test-qemu.sh` (7/7 PASS, `distrobox: 1.8.2.5`).
 
-### Phase 2 — Manual RPM Builds & Official MIC/GBS Parity
-- [o] Add dedicated `rpmbuild` stage (`Dockerfile.rpmbuild` + `scripts/build-rpms.sh`) inside the Tumbleweed OCI builder container.
-- [~] Build custom **`6.18 LTS` kernel + headers** (`kernel-tizen64` **replaces** `emulator-kernel` via `Provides`/`Obsoletes`/`Conflicts` + `/boot/bzImage.x86_64` symlink; spec + GNU/Linux config fragment in `packaging/rpm/kernel-tizen64/`, build pending).
-- [~] Build full upstream **`linux-firmware`** RPM (spec in `packaging/rpm/linux-firmware/`, build pending).
-- [~] Build **`nano`** RPM manually (spec in `packaging/rpm/nano/`, build pending).
-- [o] Convert `overlay/tizen-gnu-linux/` into a native **`tizen-gnu-linux-compat`** RPM (`packaging/rpm/tizen-gnu-linux-compat/`, verified build `1.0.0-1.noarch.rpm`).
+### Phase 2 — Manual RPM Builds, Unified Repo Integration & Official MIC/GBS Parity
+- [o] Add dedicated `rpmbuild` stage (`Dockerfile.rpmbuild` + `scripts/build-rpms.sh`) inside the Tumbleweed OCI builder container (supports `--track common|rolling|m10`).
+- [o] Build custom **`6.18.67-tizen64` LTS kernel + headers** (`kernel-tizen64` **replaces** `emulator-kernel` on **both** `rolling` and `m10`; `# CONFIG_SECURITY_SMACK is not set`; single-entry `grub.cfg` with `security=none smack=0` removed; verified CI build `24M` + `1.6M` headers).
+- [o] Build monolithic Ubuntu LTS-style upstream **`linux-firmware`** RPM (`20261124`, verified CI build).
+- [o] Build **`nano`** RPM manually (verified CI build).
+- [o] Convert `overlay/tizen-gnu-linux/` into native **`tizen-gnu-linux-compat`** RPM (verified CI build; replaces manual overlay copy in `finalize-hybrid-image.sh`).
+- [o] Index built RPMs into a local priority-1 `rpm-md` repo (`scripts/build-local-repo.sh` using `createrepo_c`), wired into `kiwi/{rolling,m10}/config.xml` and `kickstart/{rolling,m10}.ks`, stripped from `/etc/zypp/repos.d/` at finalize time.
+- [o] Unified CI workflow (`.github/workflows/release-qcow2.yml`) reusing cached common & per-track RPM artifacts and building both `rolling` and `m10`.
+- [~] Per-track CLI gap RPM specs added (`htop`, `fastfetch`, `micro`, `git`, `wget`, `tmux`, `tree`, `pciutils`, `gptfdisk`, `ncdu`, `traceroute`, `xfsprogs`, `snapper`) — CI build verification pending.
+- [NY] Wave 2B default replacements: build **`NetworkManager`** stack (to replace `connman`) and native target **`grub2`** RPMs.
 - [~] Add **`mic`** to the builder container and build matching `.qcow2` images for Rolling & M10 (`kickstart/{rolling,m10}.ks` added, MIC build pending).
 - [o] Add automated post-build parity **diff report with allowlist** (`scripts/diff-kiwi-mic.sh` + `packaging/parity-allowlist.txt`).
 - [NY] Add **`gbs`** for native boot/system/compat RPM packaging.

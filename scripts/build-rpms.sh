@@ -11,13 +11,18 @@ ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 RPM_IMAGE="${TIZEN64_RPMBUILD_IMAGE:-tizen64-rpmbuild:latest}"
 OUT_DIR="$ROOT_DIR/out/rpms"
 HOST_MODE=0
+TRACK="common"
 
-if [ "${1:-}" = "--host" ]; then
-    HOST_MODE=1
-    shift
-fi
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --host) HOST_MODE=1; shift ;;
+        --track) TRACK="$2"; shift 2 ;;
+        *) break ;;
+    esac
+done
 
 TARGET="${1:-compat}"
+TRACK_OUT="$OUT_DIR/$TRACK"
 
 pick_engine() {
     if [ -n "${CONTAINER_ENGINE:-}" ]; then
@@ -75,19 +80,21 @@ run_rpmbuild_spec() {
     local engine
     engine="$(pick_engine)"
     ensure_container
-    mkdir -p "$OUT_DIR"
-    echo "=== Building RPM '$pkg' inside $RPM_IMAGE ($engine) ==="
+    mkdir -p "$TRACK_OUT"
+    echo "=== Building RPM '$pkg' (track=$TRACK) inside $RPM_IMAGE ($engine) ==="
     "$engine" run -i --rm \
         -v "$ROOT_DIR:/workspace:z" \
         "$RPM_IMAGE" \
-        bash -s "$pkg" "$(id -u)" "$(id -g)" <<'EOF'
+        bash -s "$pkg" "$TRACK" "$(id -u)" "$(id -g)" <<'EOF'
 set -euo pipefail
 PKG="$1"
-HOST_UID="$2"
-HOST_GID="$3"
+TRACK="$2"
+HOST_UID="$3"
+HOST_GID="$4"
 TOPDIR="/root/rpmbuild"
 SPEC="/workspace/packaging/rpm/$PKG/$PKG.spec"
-mkdir -p "$TOPDIR"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS} /workspace/out/rpms
+OUT="/workspace/out/rpms/$TRACK"
+mkdir -p "$TOPDIR"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS} "$OUT"
 
 if [ "$PKG" = "tizen-gnu-linux-compat" ]; then
     STAGE="$TOPDIR/SOURCES/tizen-gnu-linux-compat-1.0.0"
@@ -113,12 +120,18 @@ if [ -n "$spectool_url" ]; then
     fi
 fi
 
-rpmbuild --define "_topdir $TOPDIR" -ba "$SPEC"
-find "$TOPDIR/RPMS" "$TOPDIR/SRPMS" -name '*.rpm' -exec cp -f {} /workspace/out/rpms/ \;
-chown "$HOST_UID:$HOST_GID" /workspace/out/rpms/*.rpm 2>/dev/null || true
-chmod 0644 /workspace/out/rpms/*.rpm 2>/dev/null || true
+# Tag per-track binary RPMs with dist suffix when building for rolling/m10.
+DIST_TAG=""
+case "$TRACK" in
+    rolling) DIST_TAG=".tizen64.rolling" ;;
+    m10)     DIST_TAG=".tizen64.m10" ;;
+esac
+rpmbuild --define "_topdir $TOPDIR" ${DIST_TAG:+--define "dist $DIST_TAG"} -ba "$SPEC"
+find "$TOPDIR/RPMS" "$TOPDIR/SRPMS" -name '*.rpm' -exec cp -f {} "$OUT/" \;
+chown "$HOST_UID:$HOST_GID" "$OUT"/*.rpm 2>/dev/null || true
+chmod 0644 "$OUT"/*.rpm 2>/dev/null || true
 EOF
-    ls -lh "$OUT_DIR"/*.rpm
+    ls -lh "$TRACK_OUT"/*.rpm
 }
 
 case "$TARGET" in
@@ -132,7 +145,7 @@ case "$TARGET" in
             run_rpmbuild_spec "tizen-gnu-linux-compat"
         fi
         ;;
-    nano|linux-firmware|kernel-tizen64)
+    nano|linux-firmware|kernel-tizen64|fastfetch|htop|micro|git|wget|tmux|tree|pciutils|gptfdisk|ncdu|traceroute|xfsprogs|snapper)
         if [ "$HOST_MODE" -eq 1 ]; then
             echo "ERROR: --host is only supported for 'compat'; use container mode for $TARGET." >&2
             exit 1
@@ -142,13 +155,23 @@ case "$TARGET" in
     kernel)
         run_rpmbuild_spec "kernel-tizen64"
         ;;
+    cli)
+        for p in nano htop fastfetch micro git wget tmux tree pciutils gptfdisk ncdu traceroute xfsprogs snapper; do
+            run_rpmbuild_spec "$p"
+        done
+        ;;
+    common)
+        for p in tizen-gnu-linux-compat linux-firmware kernel-tizen64; do
+            run_rpmbuild_spec "$p"
+        done
+        ;;
     all)
-        for p in tizen-gnu-linux-compat nano linux-firmware kernel-tizen64; do
+        for p in tizen-gnu-linux-compat linux-firmware kernel-tizen64 nano htop fastfetch micro git wget tmux tree pciutils gptfdisk ncdu traceroute xfsprogs snapper; do
             run_rpmbuild_spec "$p"
         done
         ;;
     *)
-        echo "Usage: $0 [--host] [container|compat|nano|linux-firmware|kernel|all]" >&2
+        echo "Usage: $0 [--host] [--track common|rolling|m10] [container|compat|linux-firmware|kernel|nano|htop|fastfetch|micro|git|wget|tmux|tree|pciutils|gptfdisk|ncdu|traceroute|xfsprogs|snapper|common|cli|all]" >&2
         exit 1
         ;;
 esac
