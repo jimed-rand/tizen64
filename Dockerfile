@@ -3,7 +3,10 @@
 #       The TARGET rootfs built by KIWI / mic pulls 100% from download.tizen.org ONLY.
 FROM registry.opensuse.org/opensuse/tumbleweed:latest
 
-RUN zypper --non-interactive refresh && \
+RUN rm -f /etc/zypp/repos.d/*.repo && \
+    zypper ar -f https://ftp.gwdg.de/pub/opensuse/tumbleweed/repo/oss/ oss && \
+    zypper ar -f https://ftp.gwdg.de/pub/opensuse/update/tumbleweed/ update && \
+    zypper --non-interactive --gpg-auto-import-keys refresh && \
     zypper --non-interactive install --no-recommends \
       python3-kiwi \
       zypper \
