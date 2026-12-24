@@ -6,7 +6,7 @@ Release:        1%{?dist}
 Summary:        PCI bus configuration space access tools (lspci, setpci)
 License:        GPL-2.0-or-later
 URL:            https://mj.ucw.cz/sw/pciutils/
-Source0:        https://mj.ucw.cz/download/pci/%{name}-%{version}.tar.gz
+Source0:        https://cdn.kernel.org/pub/software/utils/pciutils/%{name}-%{version}.tar.xz
 
 BuildRequires:  gcc
 BuildRequires:  make
