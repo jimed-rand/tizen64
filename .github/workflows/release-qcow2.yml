@@ -49,7 +49,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: out/rpms/common
-          key: tizen64-common-rpms-${{ hashFiles('Dockerfile.rpmbuild', 'overlay/**', 'packaging/rpm/tizen-gnu-linux-compat/**', 'packaging/rpm/linux-firmware/**', 'packaging/rpm/kernel-tizen64/**') }}
+          key: tizen64-common-rpms-${{ hashFiles('overlay/**', 'packaging/rpm/tizen-gnu-linux-compat/**', 'packaging/rpm/linux-firmware/**', 'packaging/rpm/kernel-tizen64/**') }}
+          restore-keys: |
+            tizen64-common-rpms-
 
       - name: Free runner disk space
         if: steps.cache-common.outputs.cache-hit != 'true'
