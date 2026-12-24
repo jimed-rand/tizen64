@@ -25,6 +25,7 @@ htop is an interactive text-mode process viewer for Linux systems.
 
 %install
 %make_install
+rm -rf %{buildroot}%{_datadir}/applications %{buildroot}%{_datadir}/icons %{buildroot}%{_datadir}/pixmaps
 
 %files
 %license COPYING
