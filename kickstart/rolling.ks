@@ -61,6 +61,9 @@ appstream
 ostree
 xdg-dbus-proxy
 flatpak
+qemu-guest-agent
+open-vm-tools
+virtualbox-guest-additions
 rpm
 zypper
 gpg2

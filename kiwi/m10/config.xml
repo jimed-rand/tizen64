@@ -101,6 +101,9 @@
         <package name="ostree"/>
         <package name="xdg-dbus-proxy"/>
         <package name="flatpak"/>
+        <package name="qemu-guest-agent"/>
+        <package name="open-vm-tools"/>
+        <package name="virtualbox-guest-additions"/>
 
         <!-- Package Manager (Pure zypper + rpm) -->
         <package name="rpm"/>

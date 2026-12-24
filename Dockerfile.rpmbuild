@@ -75,6 +75,7 @@ RUN (zypper --non-interactive refresh || (sleep 3 && zypper --non-interactive re
       e2fsprogs-devel \
       bubblewrap \
       python3-pyparsing \
+      libtirpc-devel \
       dwarves \
       rsync \
       createrepo_c \

@@ -117,15 +117,16 @@ jobs:
         uses: actions/cache@v4
         with:
           path: out/rpms/${{ matrix.track }}
-          key: tizen64-track-rpms-${{ matrix.track }}-${{ hashFiles('Dockerfile.rpmbuild', 'packaging/rpm/nano/**', 'packaging/rpm/htop/**', 'packaging/rpm/fastfetch/**', 'packaging/rpm/micro/**', 'packaging/rpm/git/**', 'packaging/rpm/wget/**', 'packaging/rpm/tmux/**', 'packaging/rpm/screen/**', 'packaging/rpm/tree/**', 'packaging/rpm/pciutils/**', 'packaging/rpm/gptfdisk/**', 'packaging/rpm/ncdu/**', 'packaging/rpm/traceroute/**', 'packaging/rpm/xfsprogs/**', 'packaging/rpm/snapper/**', 'packaging/rpm/libndp/**', 'packaging/rpm/jansson/**', 'packaging/rpm/libmbim/**', 'packaging/rpm/libqmi/**', 'packaging/rpm/ModemManager/**', 'packaging/rpm/NetworkManager/**', 'packaging/rpm/grub2/**', 'packaging/rpm/dracut/**', 'packaging/rpm/appstream/**', 'packaging/rpm/ostree/**', 'packaging/rpm/xdg-dbus-proxy/**', 'packaging/rpm/flatpak/**') }}
+          key: tizen64-track-rpms-${{ matrix.track }}-${{ hashFiles('Dockerfile.rpmbuild', 'packaging/rpm/nano/**', 'packaging/rpm/htop/**', 'packaging/rpm/fastfetch/**', 'packaging/rpm/micro/**', 'packaging/rpm/git/**', 'packaging/rpm/wget/**', 'packaging/rpm/tmux/**', 'packaging/rpm/screen/**', 'packaging/rpm/tree/**', 'packaging/rpm/pciutils/**', 'packaging/rpm/gptfdisk/**', 'packaging/rpm/ncdu/**', 'packaging/rpm/traceroute/**', 'packaging/rpm/xfsprogs/**', 'packaging/rpm/snapper/**', 'packaging/rpm/libndp/**', 'packaging/rpm/jansson/**', 'packaging/rpm/libmbim/**', 'packaging/rpm/libqmi/**', 'packaging/rpm/ModemManager/**', 'packaging/rpm/NetworkManager/**', 'packaging/rpm/grub2/**', 'packaging/rpm/dracut/**', 'packaging/rpm/appstream/**', 'packaging/rpm/ostree/**', 'packaging/rpm/xdg-dbus-proxy/**', 'packaging/rpm/flatpak/**', 'packaging/rpm/qemu-guest-agent/**', 'packaging/rpm/open-vm-tools/**', 'packaging/rpm/virtualbox-guest-additions/**') }}
 
-      - name: Build per-track CLI + Wave 2B + Flatpak RPMs (${{ matrix.track }})
+      - name: Build per-track CLI + Wave 2B + Flatpak + VM Agent RPMs (${{ matrix.track }})
         if: steps.cache-cli.outputs.cache-hit != 'true'
         run: |
           ./scripts/build-rpms.sh container
           ./scripts/build-rpms.sh --track "${{ matrix.track }}" cli
           ./scripts/build-rpms.sh --track "${{ matrix.track }}" wave2b
           ./scripts/build-rpms.sh --track "${{ matrix.track }}" flatpak-stack
+          ./scripts/build-rpms.sh --track "${{ matrix.track }}" vm-agents
 
       - name: Verify pinned Tizen repomd.xml SHA-256 checksums
         run: ./scripts/verify-repos.sh "${{ matrix.track }}"
