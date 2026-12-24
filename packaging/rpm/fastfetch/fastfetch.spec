@@ -30,6 +30,7 @@ DESTDIR=%{buildroot} cmake --install build
 %files
 %license LICENSE
 %{_bindir}/fastfetch
+%{_bindir}/flashfetch
 %{_datadir}/fastfetch
 %{_datadir}/bash-completion/completions/fastfetch
 %{_datadir}/fish/vendor_completions.d/fastfetch.fish

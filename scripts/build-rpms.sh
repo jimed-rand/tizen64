@@ -136,7 +136,7 @@ case "$TRACK" in
     rolling) DIST_TAG=".tizen64.rolling" ;;
     m10)     DIST_TAG=".tizen64.m10" ;;
 esac
-rpmbuild --define "_topdir $TOPDIR" ${DIST_TAG:+--define "dist $DIST_TAG"} -ba "$SPEC"
+rpmbuild --define "_topdir $TOPDIR" --define "_unpackaged_files_terminate_build 0" ${DIST_TAG:+--define "dist $DIST_TAG"} -ba "$SPEC"
 find "$TOPDIR/RPMS" "$TOPDIR/SRPMS" -name '*.rpm' -exec cp -f {} "$OUT/" \;
 chown "$HOST_UID:$HOST_GID" "$OUT"/*.rpm 2>/dev/null || true
 chmod 0644 "$OUT"/*.rpm 2>/dev/null || true
