@@ -116,7 +116,15 @@ if [ -n "$spectool_url" ]; then
     base="$(basename "$resolved")"
     if [ ! -f "$TOPDIR/SOURCES/$base" ]; then
         echo "Downloading $resolved -> $TOPDIR/SOURCES/$base"
-        curl -fSL --retry 5 --retry-delay 2 --retry-connrefused "$resolved" -o "$TOPDIR/SOURCES/$base"
+        ok=0
+        for attempt in 1 2 3 4 5 6; do
+            if curl -fSL --retry 3 --retry-delay 2 --retry-connrefused "$resolved" -o "$TOPDIR/SOURCES/$base"; then
+                ok=1; break
+            fi
+            echo "Download attempt $attempt failed (SourceForge mirrors can be flaky); retrying..." >&2
+            sleep 3
+        done
+        [ "$ok" -eq 1 ] || { echo "ERROR: could not download $resolved" >&2; exit 1; }
     fi
 fi
 
