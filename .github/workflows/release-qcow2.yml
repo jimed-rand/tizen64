@@ -112,7 +112,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: out/rpms/${{ matrix.track }}
-          key: tizen64-track-rpms-${{ matrix.track }}-${{ hashFiles('Dockerfile.rpmbuild', 'packaging/rpm/nano/**', 'packaging/rpm/htop/**', 'packaging/rpm/fastfetch/**', 'packaging/rpm/micro/**', 'packaging/rpm/git/**', 'packaging/rpm/wget/**', 'packaging/rpm/tmux/**', 'packaging/rpm/tree/**', 'packaging/rpm/pciutils/**', 'packaging/rpm/gptfdisk/**', 'packaging/rpm/ncdu/**', 'packaging/rpm/traceroute/**', 'packaging/rpm/xfsprogs/**', 'packaging/rpm/snapper/**', 'packaging/rpm/libndp/**', 'packaging/rpm/jansson/**', 'packaging/rpm/libmbim/**', 'packaging/rpm/libqmi/**', 'packaging/rpm/ModemManager/**', 'packaging/rpm/NetworkManager/**', 'packaging/rpm/grub2/**') }}
+          key: tizen64-track-rpms-${{ matrix.track }}-${{ hashFiles('Dockerfile.rpmbuild', 'packaging/rpm/nano/**', 'packaging/rpm/htop/**', 'packaging/rpm/fastfetch/**', 'packaging/rpm/micro/**', 'packaging/rpm/git/**', 'packaging/rpm/wget/**', 'packaging/rpm/tmux/**', 'packaging/rpm/screen/**', 'packaging/rpm/tree/**', 'packaging/rpm/pciutils/**', 'packaging/rpm/gptfdisk/**', 'packaging/rpm/ncdu/**', 'packaging/rpm/traceroute/**', 'packaging/rpm/xfsprogs/**', 'packaging/rpm/snapper/**', 'packaging/rpm/libndp/**', 'packaging/rpm/jansson/**', 'packaging/rpm/libmbim/**', 'packaging/rpm/libqmi/**', 'packaging/rpm/ModemManager/**', 'packaging/rpm/NetworkManager/**', 'packaging/rpm/grub2/**', 'packaging/rpm/dracut/**') }}
 
       - name: Build per-track CLI + Wave 2B RPMs (${{ matrix.track }})
         if: steps.cache-cli.outputs.cache-hit != 'true'

@@ -82,6 +82,7 @@
         <package name="git"/>
         <package name="wget"/>
         <package name="tmux"/>
+        <package name="screen"/>
         <package name="tree"/>
         <package name="pciutils"/>
         <package name="gptfdisk"/>
@@ -96,6 +97,7 @@
         <package name="ModemManager"/>
         <package name="NetworkManager"/>
         <package name="grub2"/>
+        <package name="dracut"/>
 
         <!-- Package Manager (Pure zypper + rpm) -->
         <package name="rpm"/>

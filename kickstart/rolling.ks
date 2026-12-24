@@ -41,6 +41,7 @@ micro
 git
 wget
 tmux
+screen
 tree
 pciutils
 gptfdisk
@@ -55,6 +56,7 @@ libqmi
 ModemManager
 NetworkManager
 grub2
+dracut
 rpm
 zypper
 gpg2

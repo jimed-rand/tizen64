@@ -155,7 +155,7 @@ case "$TARGET" in
             run_rpmbuild_spec "tizen-gnu-linux-compat"
         fi
         ;;
-    nano|linux-firmware|kernel-tizen64|fastfetch|htop|micro|git|wget|tmux|tree|pciutils|gptfdisk|ncdu|traceroute|xfsprogs|snapper|libndp|jansson|libmbim|libqmi|ModemManager|NetworkManager|grub2)
+    nano|linux-firmware|kernel-tizen64|fastfetch|htop|micro|git|wget|tmux|screen|tree|pciutils|gptfdisk|ncdu|traceroute|xfsprogs|snapper|libndp|jansson|libmbim|libqmi|ModemManager|NetworkManager|grub2|dracut)
         if [ "$HOST_MODE" -eq 1 ]; then
             echo "ERROR: --host is only supported for 'compat'; use container mode for $TARGET." >&2
             exit 1
@@ -166,12 +166,12 @@ case "$TARGET" in
         run_rpmbuild_spec "kernel-tizen64"
         ;;
     cli)
-        for p in nano htop fastfetch micro git wget tmux tree pciutils gptfdisk ncdu traceroute xfsprogs snapper; do
+        for p in nano htop fastfetch micro git wget tmux screen tree pciutils gptfdisk ncdu traceroute xfsprogs snapper; do
             run_rpmbuild_spec "$p"
         done
         ;;
     wave2b)
-        for p in libndp jansson libmbim libqmi ModemManager NetworkManager grub2; do
+        for p in libndp jansson libmbim libqmi ModemManager NetworkManager grub2 dracut; do
             run_rpmbuild_spec "$p"
         done
         ;;
@@ -181,12 +181,12 @@ case "$TARGET" in
         done
         ;;
     all)
-        for p in tizen-gnu-linux-compat linux-firmware kernel-tizen64 nano htop fastfetch micro git wget tmux tree pciutils gptfdisk ncdu traceroute xfsprogs snapper libndp jansson libmbim libqmi ModemManager NetworkManager grub2; do
+        for p in tizen-gnu-linux-compat linux-firmware kernel-tizen64 nano htop fastfetch micro git wget tmux screen tree pciutils gptfdisk ncdu traceroute xfsprogs snapper libndp jansson libmbim libqmi ModemManager NetworkManager grub2 dracut; do
             run_rpmbuild_spec "$p"
         done
         ;;
     *)
-        echo "Usage: $0 [--host] [--track common|rolling|m10] [container|compat|linux-firmware|kernel|nano|htop|fastfetch|micro|git|wget|tmux|tree|pciutils|gptfdisk|ncdu|traceroute|xfsprogs|snapper|libndp|jansson|libmbim|libqmi|ModemManager|NetworkManager|grub2|common|cli|wave2b|all]" >&2
+        echo "Usage: $0 [--host] [--track common|rolling|m10] [container|compat|linux-firmware|kernel|nano|htop|fastfetch|micro|git|wget|tmux|screen|tree|pciutils|gptfdisk|ncdu|traceroute|xfsprogs|snapper|libndp|jansson|libmbim|libqmi|ModemManager|NetworkManager|grub2|dracut|common|cli|wave2b|all]" >&2
         exit 1
         ;;
 esac

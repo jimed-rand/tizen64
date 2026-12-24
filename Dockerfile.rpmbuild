@@ -63,6 +63,7 @@ RUN (zypper --non-interactive refresh || (sleep 3 && zypper --non-interactive re
       readline-devel \
       newt-devel \
       xz-devel \
+      libkmod-devel \
       dwarves \
       rsync \
       createrepo_c \
