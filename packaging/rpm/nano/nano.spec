@@ -4,7 +4,7 @@ Release:        1%{?dist}
 Summary:        Small, friendly text editor (GNU nano)
 License:        GPL-3.0-or-later
 URL:            https://www.nano-editor.org/
-Source0:        https://www.nano-editor.org/dist/v8/%{name}-%{version}.tar.xz
+Source0:        https://ftpmirror.gnu.org/gnu/nano/%{name}-%{version}.tar.xz
 
 BuildRequires:  gcc
 BuildRequires:  make

@@ -7,7 +7,7 @@
 # NOTE: No external distro repos are ever added to target Tizen images.
 FROM registry.opensuse.org/opensuse/tumbleweed:latest
 
-RUN zypper --non-interactive refresh && \
+RUN (zypper --non-interactive refresh || (sleep 3 && zypper --non-interactive refresh)) && \
     zypper --non-interactive install --no-recommends \
       rpm-build \
       rpmdevtools \

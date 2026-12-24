@@ -109,7 +109,7 @@ if [ -n "$spectool_url" ]; then
     base="$(basename "$resolved")"
     if [ ! -f "$TOPDIR/SOURCES/$base" ]; then
         echo "Downloading $resolved -> $TOPDIR/SOURCES/$base"
-        curl -fSL "$resolved" -o "$TOPDIR/SOURCES/$base"
+        curl -fSL --retry 5 --retry-delay 2 --retry-connrefused "$resolved" -o "$TOPDIR/SOURCES/$base"
     fi
 fi
 
