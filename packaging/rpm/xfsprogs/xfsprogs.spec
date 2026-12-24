@@ -28,12 +28,11 @@ xfs_info, and xfs_admin.
 
 %install
 rm -rf %{buildroot}
-make DIST_ROOT=%{buildroot} install
+make DESTDIR=%{buildroot} install
 
 %files
 %license LICENSES/*
 %{_sbindir}/*
-%{_bindir}/*
 %{_libdir}/libhandle*
 %{_datadir}/xfsprogs
 %{_mandir}/man*/*
