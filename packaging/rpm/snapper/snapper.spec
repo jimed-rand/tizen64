@@ -14,6 +14,7 @@ BuildRequires:  dbus-1-devel
 BuildRequires:  gcc-c++
 BuildRequires:  gettext-tools
 BuildRequires:  libacl-devel
+BuildRequires:  libjson-c-devel
 BuildRequires:  libtool
 BuildRequires:  libxml2-devel
 BuildRequires:  make

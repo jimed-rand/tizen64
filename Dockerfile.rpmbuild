@@ -57,6 +57,7 @@ RUN rm -f /etc/zypp/repos.d/*.repo && \
       libboost_thread-devel \
       libbtrfs-devel \
       libbtrfsutil-devel \
+      libjson-c-devel \
       libacl-devel \
       libxml2-devel \
       zlib-devel \
