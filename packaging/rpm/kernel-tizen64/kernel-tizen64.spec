@@ -71,7 +71,7 @@ make INSTALL_HDR_PATH=%{buildroot}/usr headers_install
 /boot/bzImage.x86_64
 /boot/System.map-%{version}-tizen64
 /boot/config-%{version}-tizen64
-/lib/modules/%{version}*
+/lib/modules/%{version}-tizen64
 
 %files headers
 /usr/include/*

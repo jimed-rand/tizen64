@@ -4,6 +4,8 @@
 # SMACK is intentionally disabled.
 
 # --- Core systemd, cgroups, namespaces, eBPF & LSM ---
+CONFIG_LOCALVERSION="-tizen64"
+# CONFIG_LOCALVERSION_AUTO is not set
 CONFIG_DEVTMPFS=y
 CONFIG_DEVTMPFS_MOUNT=y
 CONFIG_CGROUPS=y
