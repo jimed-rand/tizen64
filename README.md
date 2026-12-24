@@ -4,7 +4,7 @@ Tizen64 or Tizen GNU/Linux, the pure Tizen with the freedom!
 
 > **Disclaimer:** Tizen64 is an unofficial personal project. It is not affiliated with, endorsed by, or connected to Samsung Electronics or the Linux Foundation. "Tizen" is a trademark of the Linux Foundation.
 
-Tizen usually ships locked down for TVs, watches, phones, and appliances. Tizen64 takes official `x86_64` packages from `download.tizen.org`, adds our own neutral RPMs where Tizen leaves gaps, and turns it into a writable, CLI-first GNU/Linux system you can run in QEMU/KVM, VMware, VirtualBox, or boot as a Live ISO. No third-party distro RPM repos are mixed in.
+Tizen usually ships locked down for TVs, watches, phones, and appliances. Tizen64 takes official `x86_64` packages from `download.tizen.org`, adds our own neutral RPMs where Tizen leaves gaps, and turns it into a writable, CLI-first GNU/Linux system you can run in virtual machines (QEMU/KVM, VMware, VirtualBox, etc) or boot as a Live ISO on bare-metal hardware.
 
 ---
 
