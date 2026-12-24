@@ -77,7 +77,7 @@ run_rpmbuild_spec() {
     ensure_container
     mkdir -p "$OUT_DIR"
     echo "=== Building RPM '$pkg' inside $RPM_IMAGE ($engine) ==="
-    "$engine" run --rm \
+    "$engine" run -i --rm \
         -v "$ROOT_DIR:/workspace:z" \
         "$RPM_IMAGE" \
         bash -s "$pkg" "$(id -u)" "$(id -g)" <<'EOF'
