@@ -55,7 +55,6 @@ RUN rm -f /etc/zypp/repos.d/*.repo && \
       libinih-devel \
       boost-devel \
       libboost_thread-devel \
-      libboost_system-devel \
       libbtrfs-devel \
       libbtrfsutil-devel \
       libacl-devel \

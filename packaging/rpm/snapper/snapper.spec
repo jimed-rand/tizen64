@@ -27,6 +27,8 @@ Built for Tizen64 Phase 2 to fill the snapshot gap alongside btrfs-progs.
 
 %prep
 %setup -q
+# Boost.System is header-only on newer Boost; drop -lboost_system link flag.
+sed -i 's/-lboost_system//g' configure.ac snapper/Makefile.am client/Makefile.am server/Makefile.am 2>/dev/null || true
 
 %build
 autoreconf -fi
