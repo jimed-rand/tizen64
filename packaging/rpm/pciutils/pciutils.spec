@@ -28,7 +28,8 @@ make install install-lib PREFIX=/usr SBINDIR=/usr/sbin DESTDIR=%{buildroot} SHAR
 
 %files
 %license COPYING
-%{_sbindir}/lspci
+%{_bindir}/lspci
+%{_sbindir}/pcilmr
 %{_sbindir}/setpci
 %{_sbindir}/update-pciids
 %{_datadir}/pci.ids*
