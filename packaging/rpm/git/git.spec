@@ -23,11 +23,11 @@ small to very large projects with speed and efficiency.
 %setup -q
 
 %build
-make prefix=/usr NO_TCLTK=1 NO_GETTEXT=1 -j"$(nproc)" all
+make prefix=/usr NO_TCLTK=1 NO_GETTEXT=1 NO_EXPAT=1 -j"$(nproc)" all
 
 %install
 rm -rf %{buildroot}
-make prefix=/usr NO_TCLTK=1 NO_GETTEXT=1 DESTDIR=%{buildroot} install
+make prefix=/usr NO_TCLTK=1 NO_GETTEXT=1 NO_EXPAT=1 DESTDIR=%{buildroot} install
 
 %files
 %license COPYING
