@@ -17,6 +17,11 @@ on:
         required: false
         default: ""
         type: string
+      export_vms:
+        description: "Also export modern VMware (.vmdk/.vmx) and VirtualBox (.vdi) artifacts"
+        required: false
+        default: true
+        type: boolean
   push:
     tags:
       - "rolling-*"
@@ -140,6 +145,11 @@ jobs:
         run: |
           ./scripts/finalize-hybrid-image.sh "${{ matrix.track }}"
 
+      - name: Export modern VMware and VirtualBox images (${{ matrix.track }})
+        if: github.event.inputs.export_vms == 'true' || github.event_name == 'push'
+        run: |
+          ./scripts/export-vm-images.sh "${{ matrix.track }}" all
+
       - name: Compress and checksum release artifact
         id: artifact
         run: |
@@ -160,6 +170,20 @@ jobs:
           zstd -T0 -10 "release/$NAME" -o "release/${NAME}.zst"
           rm -f "release/$NAME"
           (cd release && sha256sum "${NAME}.zst" > "${NAME}.zst.sha256")
+          # Include optional VMware/VirtualBox exports when generated
+          for ext in vmdk vmx vdi; do
+            src="$(find "out/$TRACK" -maxdepth 1 -name "*.${ext}" | head -n1 || true)"
+            if [ -n "$src" ]; then
+              if [ "$ext" = "vmx" ]; then
+                cp "$src" "release/${NAME%.qcow2}.${ext}"
+              else
+                zstd -T0 -10 "$src" -o "release/${NAME%.qcow2}.${ext}.zst"
+                (cd release && sha256sum "${NAME%.qcow2}.${ext}.zst" > "${NAME%.qcow2}.${ext}.zst.sha256")
+              fi
+            fi
+          done
+          vbox_sh="$(find "out/$TRACK" -maxdepth 1 -name "create-${TRACK}-vbox.sh" | head -n1 || true)"
+          [ -n "$vbox_sh" ] && cp "$vbox_sh" "release/"
           ls -lh release/
 
           TAG="${{ github.event.inputs.tag }}"
@@ -179,10 +203,8 @@ jobs:
       - name: Upload artifact to workflow run
         uses: actions/upload-artifact@v4
         with:
-          name: tizen64-${{ matrix.track }}-qcow2
-          path: |
-            ${{ steps.artifact.outputs.file }}
-            ${{ steps.artifact.outputs.sha }}
+          name: tizen64-${{ matrix.track }}-vm-images
+          path: release/*
           retention-days: 14
 
       - name: Publish GitHub Release
@@ -192,9 +214,7 @@ jobs:
           tag_name: ${{ steps.artifact.outputs.tag }}
           name: Tizen64 (${{ matrix.track }}) — ${{ steps.artifact.outputs.tag }}
           generate_release_notes: true
-          files: |
-            ${{ steps.artifact.outputs.file }}
-            ${{ steps.artifact.outputs.sha }}
+          files: release/*
           body: |
             Unofficial pure-Tizen CLI/server `x86_64` QEMU/KVM image built from `download.tizen.org` + Tizen64 Phase 2 RPMs (`kernel-tizen64 6.18.67-tizen64`, monolithic `linux-firmware 20261124`, `tizen-gnu-linux-compat`, `nano`, `htop`, `fastfetch`, `micro`, `git`, `wget`, `tmux`, `tree`, `pciutils`, `gptfdisk`, `ncdu`, `traceroute`, `xfsprogs`, `snapper`).
 

@@ -14,6 +14,8 @@ RUN zypper --non-interactive refresh && \
       e2fsprogs \
       btrfsprogs \
       squashfs \
+      xorriso \
+      mtools \
       qemu-tools \
       grub2-x86_64-efi \
       grub2-i386-pc \

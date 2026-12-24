@@ -1,0 +1,98 @@
+name: Build Bare-Metal Live ISO (Test, No Installer)
+
+on:
+  workflow_dispatch:
+    inputs:
+      track:
+        description: "Track to build live ISO for"
+        required: true
+        default: "rolling"
+        type: choice
+        options:
+          - rolling
+          - m10
+          - both
+
+permissions:
+  contents: read
+
+env:
+  TIZEN64_BUILDER_IMAGE: tizen64-exp-builder:latest
+  TIZEN64_RPMBUILD_IMAGE: tizen64-rpmbuild:latest
+  CONTAINER_ENGINE: docker
+
+jobs:
+  build-live-iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        track: >-
+          ${{
+            (github.event.inputs.track == 'both')
+              && fromJSON('["rolling","m10"]')
+              || fromJSON(format('["{0}"]', github.event.inputs.track))
+          }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          sudo docker system prune -af || true
+          df -h
+
+      - name: Restore cached common RPMs
+        id: cache-common
+        uses: actions/cache@v4
+        with:
+          path: out/rpms/common
+          key: tizen64-common-rpms-${{ hashFiles('Dockerfile.rpmbuild', 'overlay/**', 'packaging/rpm/tizen-gnu-linux-compat/**', 'packaging/rpm/linux-firmware/**', 'packaging/rpm/kernel-tizen64/**') }}
+
+      - name: Build common RPMs (on cache miss)
+        if: steps.cache-common.outputs.cache-hit != 'true'
+        run: |
+          ./scripts/build-rpms.sh container
+          ./scripts/build-rpms.sh --track common common
+
+      - name: Restore cached per-track RPMs (${{ matrix.track }})
+        id: cache-track
+        uses: actions/cache@v4
+        with:
+          path: out/rpms/${{ matrix.track }}
+          key: tizen64-track-rpms-${{ matrix.track }}-${{ hashFiles('Dockerfile.rpmbuild', 'packaging/rpm/nano/**', 'packaging/rpm/htop/**', 'packaging/rpm/fastfetch/**', 'packaging/rpm/micro/**', 'packaging/rpm/git/**', 'packaging/rpm/wget/**', 'packaging/rpm/tmux/**', 'packaging/rpm/screen/**', 'packaging/rpm/tree/**', 'packaging/rpm/pciutils/**', 'packaging/rpm/gptfdisk/**', 'packaging/rpm/ncdu/**', 'packaging/rpm/traceroute/**', 'packaging/rpm/xfsprogs/**', 'packaging/rpm/snapper/**', 'packaging/rpm/libndp/**', 'packaging/rpm/jansson/**', 'packaging/rpm/libmbim/**', 'packaging/rpm/libqmi/**', 'packaging/rpm/ModemManager/**', 'packaging/rpm/NetworkManager/**', 'packaging/rpm/grub2/**', 'packaging/rpm/dracut/**', 'packaging/rpm/appstream/**', 'packaging/rpm/ostree/**', 'packaging/rpm/xdg-dbus-proxy/**', 'packaging/rpm/flatpak/**') }}
+
+      - name: Build per-track RPMs (on cache miss)
+        if: steps.cache-track.outputs.cache-hit != 'true'
+        run: |
+          ./scripts/build-rpms.sh container
+          ./scripts/build-rpms.sh --track "${{ matrix.track }}" cli
+          ./scripts/build-rpms.sh --track "${{ matrix.track }}" wave2b
+          ./scripts/build-rpms.sh --track "${{ matrix.track }}" flatpak-stack
+
+      - name: Verify pinned Tizen repomd.xml SHA-256 checksums
+        run: ./scripts/verify-repos.sh "${{ matrix.track }}"
+
+      - name: Build OCI builder container (KIWI NG + Live ISO tools)
+        run: ./scripts/build-container.sh
+
+      - name: Index local rpm-md repository (${{ matrix.track }})
+        run: ./scripts/build-local-repo.sh "${{ matrix.track }}"
+
+      - name: Prepare rootfs (${{ matrix.track }})
+        run: ./scripts/build-kiwi.sh "${{ matrix.track }}"
+
+      - name: Build bare-metal hybrid Live ISO (${{ matrix.track }})
+        run: ./scripts/build-live-iso.sh "${{ matrix.track }}"
+
+      - name: Upload Live ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tizen64-${{ matrix.track }}-live-iso
+          path: |
+            out/${{ matrix.track }}/live/*.iso
+            out/${{ matrix.track }}/live/*.iso.sha256
+          retention-days: 14
