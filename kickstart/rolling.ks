@@ -48,6 +48,13 @@ ncdu
 traceroute
 xfsprogs
 snapper
+libndp
+jansson
+libmbim
+libqmi
+ModemManager
+NetworkManager
+grub2
 rpm
 zypper
 gpg2

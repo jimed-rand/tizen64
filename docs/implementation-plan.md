@@ -110,7 +110,7 @@
 - [o] Index built RPMs into a local priority-1 `rpm-md` repo (`scripts/build-local-repo.sh` using `createrepo_c`), wired into `kiwi/{rolling,m10}/config.xml` and `kickstart/{rolling,m10}.ks`, stripped from `/etc/zypp/repos.d/` at finalize time.
 - [o] Unified CI workflow (`.github/workflows/release-qcow2.yml`) reusing cached common & per-track RPM artifacts and building both `rolling` and `m10`.
 - [~] Per-track CLI gap RPM specs added (`htop`, `fastfetch`, `micro`, `git`, `wget`, `tmux`, `tree`, `pciutils`, `gptfdisk`, `ncdu`, `traceroute`, `xfsprogs`, `snapper`) — CI build verification pending.
-- [NY] Wave 2B default replacements: build **`NetworkManager`** stack (to replace `connman`) and native target **`grub2`** RPMs.
+- [~] Wave 2B default replacements: **`libndp`**, **`jansson`**, **`libmbim`**, **`libqmi`**, **`ModemManager`**, **`NetworkManager`**, and native target **`grub2`** specs added (`./scripts/build-rpms.sh --track <track> wave2b`) — wired into KIWI/MIC and unified CI workflow, build verification pending.
 - [~] Add **`mic`** to the builder container and build matching `.qcow2` images for Rolling & M10 (`kickstart/{rolling,m10}.ks` added, MIC build pending).
 - [o] Add automated post-build parity **diff report with allowlist** (`scripts/diff-kiwi-mic.sh` + `packaging/parity-allowlist.txt`).
 - [NY] Add **`gbs`** for native boot/system/compat RPM packaging.

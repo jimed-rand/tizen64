@@ -88,6 +88,13 @@
         <package name="traceroute"/>
         <package name="xfsprogs"/>
         <package name="snapper"/>
+        <package name="libndp"/>
+        <package name="jansson"/>
+        <package name="libmbim"/>
+        <package name="libqmi"/>
+        <package name="ModemManager"/>
+        <package name="NetworkManager"/>
+        <package name="grub2"/>
 
         <!-- Package Manager (Pure zypper + rpm) -->
         <package name="rpm"/>

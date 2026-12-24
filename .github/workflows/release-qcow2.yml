@@ -107,18 +107,19 @@ jobs:
           name: tizen64-rpms-common
           path: out/rpms/common
 
-      - name: Restore cached per-track CLI RPMs (${{ matrix.track }})
+      - name: Restore cached per-track CLI + Wave 2B RPMs (${{ matrix.track }})
         id: cache-cli
         uses: actions/cache@v4
         with:
           path: out/rpms/${{ matrix.track }}
-          key: tizen64-cli-rpms-${{ matrix.track }}-${{ hashFiles('Dockerfile.rpmbuild', 'packaging/rpm/nano/**', 'packaging/rpm/htop/**', 'packaging/rpm/fastfetch/**', 'packaging/rpm/micro/**', 'packaging/rpm/git/**', 'packaging/rpm/wget/**', 'packaging/rpm/tmux/**', 'packaging/rpm/tree/**', 'packaging/rpm/pciutils/**', 'packaging/rpm/gptfdisk/**', 'packaging/rpm/ncdu/**', 'packaging/rpm/traceroute/**', 'packaging/rpm/xfsprogs/**', 'packaging/rpm/snapper/**') }}
+          key: tizen64-track-rpms-${{ matrix.track }}-${{ hashFiles('Dockerfile.rpmbuild', 'packaging/rpm/nano/**', 'packaging/rpm/htop/**', 'packaging/rpm/fastfetch/**', 'packaging/rpm/micro/**', 'packaging/rpm/git/**', 'packaging/rpm/wget/**', 'packaging/rpm/tmux/**', 'packaging/rpm/tree/**', 'packaging/rpm/pciutils/**', 'packaging/rpm/gptfdisk/**', 'packaging/rpm/ncdu/**', 'packaging/rpm/traceroute/**', 'packaging/rpm/xfsprogs/**', 'packaging/rpm/snapper/**', 'packaging/rpm/libndp/**', 'packaging/rpm/jansson/**', 'packaging/rpm/libmbim/**', 'packaging/rpm/libqmi/**', 'packaging/rpm/ModemManager/**', 'packaging/rpm/NetworkManager/**', 'packaging/rpm/grub2/**') }}
 
-      - name: Build per-track CLI RPMs (${{ matrix.track }})
+      - name: Build per-track CLI + Wave 2B RPMs (${{ matrix.track }})
         if: steps.cache-cli.outputs.cache-hit != 'true'
         run: |
           ./scripts/build-rpms.sh container
           ./scripts/build-rpms.sh --track "${{ matrix.track }}" cli
+          ./scripts/build-rpms.sh --track "${{ matrix.track }}" wave2b
 
       - name: Verify pinned Tizen repomd.xml SHA-256 checksums
         run: ./scripts/verify-repos.sh "${{ matrix.track }}"
