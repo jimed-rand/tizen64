@@ -53,19 +53,28 @@ jobs:
           restore-keys: |
             tizen64-common-rpms-
 
+      - name: Check if common RPMs are already present
+        id: check-common
+        run: |
+          if ls out/rpms/common/kernel-tizen64-*.rpm out/rpms/common/linux-firmware-*.rpm out/rpms/common/tizen-gnu-linux-compat-*.rpm >/dev/null 2>&1; then
+            echo "have_common=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "have_common=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Free runner disk space
-        if: steps.cache-common.outputs.cache-hit != 'true'
+        if: steps.check-common.outputs.have_common != 'true'
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
           sudo docker system prune -af || true
           df -h
 
       - name: Build rpmbuild OCI container
-        if: steps.cache-common.outputs.cache-hit != 'true'
+        if: steps.check-common.outputs.have_common != 'true'
         run: ./scripts/build-rpms.sh container
 
       - name: Build common RPMs (compat, linux-firmware, kernel-tizen64)
-        if: steps.cache-common.outputs.cache-hit != 'true'
+        if: steps.check-common.outputs.have_common != 'true'
         run: ./scripts/build-rpms.sh --track common common
 
       - name: Upload common RPMs artifact

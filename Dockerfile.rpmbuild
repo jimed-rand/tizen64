@@ -52,7 +52,7 @@ RUN rm -f /etc/zypp/repos.d/*.repo && \
       libuuid-devel \
       libblkid-devel \
       liburcu-devel \
-      inih-devel \
+      libinih-devel \
       libacl-devel \
       libxml2-devel \
       zlib-devel \
