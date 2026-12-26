@@ -19,6 +19,7 @@ Tizen usually ships locked down for TVs, watches, phones, and appliances. Tizen6
 
 - **Kernel & firmware:** custom `kernel-tizen64 6.18.67-tizen64` (+ `headers`) replacing `emulator-kernel` on both tracks, SMACK compiled out, VMware + VirtualBox guest drivers enabled (no floppy), and monolithic `linux-firmware 20261124`.
 - **Compat RPM:** `tizen-gnu-linux-compat` replaces manual overlay copying and ships `systemd` drop-ins, `docker-engine` defaults, login/SSH warning banners, the `zypper dup` blocker, vendored `distrobox 1.8.2.5`, and `tizen64-box`.
+- **Core system RPMs:** `systemd 262.2` (with bootstrap file lists for minimal builds), `rpm`, `libzypp`, and `zypper`.
 - **CLI & storage RPMs:** `nano`, `micro`, `htop`, `fastfetch`, `git`, `wget`, `tmux`, `screen`, `tree`, `pciutils`, `gptfdisk`, `ncdu`, `traceroute`, `xfsprogs`, `snapper`, `grub2`, `dracut`.
 - **Networking & apps:** `NetworkManager` (`nmcli`/`nmtui`), `ModemManager`, `libndp`, `jansson`, `libmbim`, `libqmi`, `flatpak 1.16.0`, `appstream`, `ostree`, `xdg-dbus-proxy`.
 - **VM agents:** `qemu-guest-agent`, `open-vm-tools` (plus optional `open-vm-tools-desktop` subpackage for later Wayland builds), `virtualbox-guest-additions`.
@@ -39,8 +40,11 @@ All custom RPMs are indexed into a temporary local `rpm-md` repo (`createrepo_c`
 
 You need Linux with Docker or Podman, QEMU/KVM, and `qemu-img`.
 
+Both the RPM builder and the KIWI image builder run on top of `registry.opensuse.org/opensuse/distrobox-packaging:latest` instead of custom Dockerfiles. RPM build dependencies are pulled straight from [installed-packages-table.txt](installed-packages-table.txt), and you can run `./scripts/audit-rpms.sh` before building to catch missing `BuildRequires` or spec syntax errors early.
+
 ```bash
 ./scripts/verify-repos.sh all
+./scripts/audit-rpms.sh
 ./scripts/build-container.sh
 ./scripts/build-rpms.sh container
 
@@ -82,7 +86,7 @@ tizen64-box list
 - [.github/workflows/release-qcow2.yml](.github/workflows/release-qcow2.yml) — unified RPM + VM image pipeline (QEMU/KVM, VMware, VirtualBox).
 - [.github/workflows/release-live-iso.yml](.github/workflows/release-live-iso.yml) — bare-metal hybrid Live ISO (no installer).
 - [.github/workflows/build-rpms.yml](.github/workflows/build-rpms.yml) — standalone RPM builder for single packages.
-- [docs/implementation-plan.md](docs/implementation-plan.md) · [docs/tizen10-gaps.md](docs/tizen10-gaps.md) · [docs/tizen10-pkg-audit.md](docs/tizen10-pkg-audit.md) · [docs/exclusions.md](docs/exclusions.md)
+- [docs/implementation-plan.md](docs/implementation-plan.md) · [docs/rpm-build-deps.md](docs/rpm-build-deps.md) · [docs/tizen10-gaps.md](docs/tizen10-gaps.md) · [docs/tizen10-pkg-audit.md](docs/tizen10-pkg-audit.md) · [docs/exclusions.md](docs/exclusions.md)
 
 ## License
 
