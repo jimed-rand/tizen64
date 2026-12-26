@@ -48,8 +48,10 @@ build_container() {
     "$engine" run --name "$tmp_ctr" -v "$pkg_list:/tmp/installed-packages-table.txt:ro" "$base_image" /bin/bash -euxo pipefail -c '
         zypper --non-interactive --gpg-auto-import-keys refresh
         # Always install core rpmbuild toolchain first (fail fast if repos are broken).
+        # Remove libressl-devel if preinstalled, as it conflicts with libopenssl-devel (ssl-devel).
+        zypper --non-interactive remove libressl-devel || true
         zypper --non-interactive install --allow-downgrade --no-recommends \
-            rpm-build rpmdevtools rpmlint pkgconf-pkg-config gcc gcc-c++ make cmake meson ninja curl tar gzip xz zstd
+            rpm-build rpmdevtools rpmlint pkgconf-pkg-config gcc gcc-c++ make cmake meson ninja curl tar gzip xz zstd libopenssl-devel
         # Install remaining packages from installed-packages-table.txt, skipping any unavailable names.
         mapfile -t pkgs < <(awk -F"|" "/^i\\+[[:space:]]*\\|/ {gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", \$2); if (\$2 != \"\") print \$2}" /tmp/installed-packages-table.txt)
         echo "Installing ${#pkgs[@]} packages from installed-packages-table.txt..."
