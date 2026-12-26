@@ -1,8 +1,8 @@
 #!/bin/bash
-# Static pre-build audit for all Tizen64 RPM specs against Dockerfile.rpmbuild.
+# Static pre-build audit for all Tizen64 RPM specs against installed-packages-table.txt.
 # Checks:
 #   1. rpmspec -P syntax validity for every spec
-#   2. Every BuildRequires exists in Dockerfile.rpmbuild or sibling packaging/rpm/ specs
+#   2. Every BuildRequires exists in installed-packages-table.txt or sibling packaging/rpm/ specs
 #   3. Bash syntax check for build-rpms.sh
 set -euo pipefail
 
@@ -24,13 +24,16 @@ for s in packaging/rpm/*/*.spec; do
 done
 [ "$fail" -eq 0 ] && echo "OK ($(ls packaging/rpm/*/*.spec | wc -l) specs)" || exit 1
 
-echo "=== 3. BuildRequires vs Dockerfile.rpmbuild ==="
+echo "=== 3. BuildRequires vs installed-packages-table.txt ==="
 python3 - <<'EOF'
 import glob, re, sys
 
-df = open("Dockerfile.rpmbuild").read()
-m = re.search(r"install --no-recommends(.*?)&& zypper clean", df, re.S)
-df_pkgs = set(re.findall(r"([a-zA-Z0-9_+-]+)", m.group(1))) if m else set()
+df_pkgs = set()
+for line in open("installed-packages-table.txt"):
+    if line.startswith("i"):
+        parts = line.split("|")
+        if len(parts) >= 2:
+            df_pkgs.add(parts[1].strip())
 
 own_pkgs = set()
 reqs = {}
@@ -47,7 +50,7 @@ for spec in sorted(glob.glob("packaging/rpm/*/*.spec")):
 
 missing = {k: sorted(set(v)) for k, v in reqs.items() if k not in df_pkgs and k not in own_pkgs}
 if missing:
-    print("FAIL: Missing BuildRequires in Dockerfile.rpmbuild:")
+    print("FAIL: Missing BuildRequires in installed-packages-table.txt:")
     for k in sorted(missing):
         print(f"  - {k}: required by {', '.join(missing[k])}")
     sys.exit(1)
