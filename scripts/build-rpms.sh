@@ -37,10 +37,27 @@ pick_engine() {
 }
 
 build_container() {
-    local engine
+    local engine base_image tmp_ctr pkg_list
     engine="$(pick_engine)"
-    echo "=== Building $RPM_IMAGE with $engine (Dockerfile.rpmbuild) ==="
-    "$engine" build -f "$ROOT_DIR/Dockerfile.rpmbuild" -t "$RPM_IMAGE" "$ROOT_DIR"
+    base_image="${TIZEN64_BASE_IMAGE:-registry.opensuse.org/opensuse/distrobox-packaging:latest}"
+    tmp_ctr="tizen64-rpmbuild-init-$$"
+    pkg_list="$ROOT_DIR/installed-packages-table.txt"
+    echo "=== Building $RPM_IMAGE from $base_image with $engine ==="
+    "$engine" pull "$base_image"
+    "$engine" rm -f "$tmp_ctr" >/dev/null 2>&1 || true
+    "$engine" run --name "$tmp_ctr" -v "$pkg_list:/tmp/installed-packages-table.txt:ro" "$base_image" /bin/bash -euxo pipefail -c '
+        zypper --non-interactive --gpg-auto-import-keys refresh
+        mapfile -t pkgs < <(awk -F"|" "/^i\\+[[:space:]]*\\|/ {gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", \$2); if (\$2 != \"\") print \$2}" /tmp/installed-packages-table.txt)
+        echo "Installing ${#pkgs[@]} packages from installed-packages-table.txt..."
+        zypper --non-interactive install --allow-downgrade --no-recommends "${pkgs[@]}" || true
+        # Ensure core rpmbuild dirs exist
+        mkdir -p /root/rpmbuild/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
+        zypper clean --all
+    '
+    "$engine" commit \
+        --change 'ENV RPMBUILD_TOPDIR=/root/rpmbuild' \
+        "$tmp_ctr" "$RPM_IMAGE"
+    "$engine" rm -f "$tmp_ctr" >/dev/null 2>&1 || true
     echo "Done: $RPM_IMAGE"
 }
 

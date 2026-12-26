@@ -1,0 +1,776 @@
+Loading repository data...
+Reading installed packages...
+
+S  | Name                                       | Summary                                                                       | Type
+---+--------------------------------------------+-------------------------------------------------------------------------------+--------
+i+ | aaa_base                                   | openSUSE Base Package                                                         | package
+i  | adwaita-icon-theme                         | GNOME Icon Theme                                                              | package
+i  | alts                                       | Helper for executing preferred application based on user preferences          | package
+i+ | appstream                                  | Tools and libraries to work with AppStream metadata                           | package
+i+ | appstream-devel                            | Development files for appstream                                               | package
+i+ | augeas-devel                               | A library for changing configuration files                                    | package
+i+ | autoconf                                   | A GNU Tool for Automatically Configuring Source Code                          | package
+i+ | automake                                   | A Program for Automatically Generating GNU-Style Makefile.in Files            | package
+i  | avahi                                      | D-Bus Service for Zeroconf and Bonjour                                        | package
+i+ | bash                                       | The GNU Bourne-Again Shell                                                    | package
+i+ | bash-completion                            | Programmable Completion for Bash                                              | package
+i  | bash-sh                                    | Handle behavior of /bin/sh                                                    | package
+i+ | bc                                         | GNU Command Line Calculator                                                   | package
+i  | binutils                                   | GNU Binutils                                                                  | package
+i+ | bison                                      | The GNU Parser Generator                                                      | package
+i  | bitstream-vera-fonts                       | Bitstream Vera(tm) Truetype fonts                                             | package
+i  | boost-license1_93_0                        | Boost License                                                                 | package
+i  | branding-openSUSE                          | openSUSE Tumbleweed Brand File                                                | package
+i  | bubblewrap                                 | Core execution tool for unprivileged containers                               | package
+i+ | build                                      | Build packages in a reproducible way                                          | package
+i  | build-mkbaselibs                           | Tools to generate base lib packages                                           | package
+i+ | bzip2                                      | A Program for Compressing Files                                               | package
+i+ | ca-certificates                            | Utilities for system wide CA certificate installation                         | package
+i+ | ca-certificates-mozilla                    | CA certificates for OpenSSL                                                   | package
+i  | cargo                                      | The Rust package manager                                                      | package
+i+ | cargo-vendor-filterer                      | Cargo vendor filterer                                                         | package
+i  | cargo1.100                                 | The Rust package manager                                                      | package
+i  | clang                                      | CLANG frontend for LLVM                                                       | package
+i  | clang23                                    | CLANG frontend for LLVM                                                       | package
+i+ | cmake                                      | Cross-platform make system                                                    | package
+i  | cmake-full                                 | Cross-platform make system                                                    | package
+i+ | cnf                                        | A command-not-found handler for openSUSE                                      | package
+i+ | cnf-bash                                   | Integration of cnf with bash                                                  | package
+i+ | coreutils                                  | GNU Core Utilities                                                            | package
+i  | cpio                                       | A Backup and Archiving Utility                                                | package
+i  | cpp                                        | The system GNU Preprocessor                                                   | package
+i  | cpp16                                      | The GCC Preprocessor                                                          | package
+i+ | cracklib-dict-small                        | Small dictionary for cracklib, a password checking library                    | package
+i  | crypto-policies                            | System-wide crypto policies                                                   | package
+i  | crypto-policies-scripts                    | Tool to switch between crypto policies                                        | package
+i  | cups-config                                | CUPS library configuration files                                              | package
+i+ | curl                                       | A Tool for Transferring Data from URLs                                        | package
+i  | dbus-1                                     | D-Bus Message Bus System                                                      | package
+i  | dbus-1-common                              | D-BUS message bus configuration                                               | package
+i  | dbus-1-daemon                              | D-Bus message bus daemon                                                      | package
+i+ | dbus-1-devel                               | Developer package for D-Bus                                                   | package
+i  | dbus-1-tools                               | Tools that go along with dbus                                                 | package
+i  | dbus-broker                                | XDG message bus implementation                                                | package
+i  | dbus-broker-block-restart                  | Restart behavior configuration for dbus-broker - Block restarting             | package
+i  | debugedit                                  | Debuginfo extraction                                                          | package
+i+ | diffutils                                  | GNU diff Utilities                                                            | package
+i+ | dirmngr                                    | Keyserver, CRL, and OCSP access for GnuPG                                     | package
+i+ | docbook-xsl-stylesheets                    | XSL Stylesheets for DocBook 4                                                 | package
+i  | docbook_4                                  | DocBook DTD Version 4.x                                                       | package
+i+ | doxygen                                    | Automated C, C++, and Java Documentation Generator                            | package
+i  | dwz                                        | DWARF optimization and duplicate removal tool                                 | package
+i+ | e2fsprogs-devel                            | Dummy development package                                                     | package
+i  | elfutils                                   | Higher-level library to access ELF files                                      | package
+i  | envsubst                                   | Environment substitution helper binary                                        | package
+i+ | FastCGI-devel                              | A scalable, open extension to CGI                                             | package
+i+ | fastfetch                                  | Neofetch-like tool written mostly in C                                        | package
+i  | fastfetch-bash-completion                  | Bash Completion for fastfetch                                                 | package
+i  | fastfetch-fish-completion                  | Fish Completion for fastfetch                                                 | package
+i  | fcgiwrap                                   | FastCGI wrapper for CGI scripts                                               | package
+i  | fcgiwrap-nginx                             | System services for using fcgiwrap with nginx                                 | package
+i  | fdupes                                     | Tool to identify or delete duplicate files                                    | package
+i  | file                                       | A Tool to Determine File Types                                                | package
+i+ | file-devel                                 | Development files for libmagic, a library to determine file types             | package
+i  | file-magic                                 | Database for libmagic to help identify files                                  | package
+i+ | filesystem                                 | Basic Directory Layout                                                        | package
+i  | fillup                                     | Tool for Merging Config Files                                                 | package
+i+ | findutils                                  | The GNU versions of find utilities (find and xargs)                           | package
+i+ | fish                                       | The "friendly interactive shell"                                              | package
+i  | fontconfig                                 | Library for Font Configuration                                                | package
+i  | fontconfig-devel                           | Header files for fontconfig                                                   | package
+i  | freetype2-devel                            | Development environment for the freetype2 TrueType font library               | package
+i  | fuse3                                      | Reference implementation of the "Filesystem in Userspace"                     | package
+i+ | fuse3-devel                                | Development package for FUSE (userspace filesystem) modules                   | package
+i  | gawk                                       | Domain-specific language for text processing                                  | package
+i  | gcc                                        | The system GNU C Compiler                                                     | package
+i+ | gcc-c++                                    | The system GNU C++ Compiler                                                   | package
+i  | gcc16                                      | The GNU C Compiler and Support Files                                          | package
+i  | gcc16-c++                                  | The GNU C++ Compiler                                                          | package
+i+ | gdk-pixbuf-devel                           | Development files for gdk-pixbuf, an image loading library                    | package
+i  | gdk-pixbuf-query-loaders                   | Utility to create a cache of gdk-pixbuf loaders                               | package
+i  | gettext-runtime                            | Tools for Native Language Support (NLS)                                       | package
+i  | gettext-tools                              | Tools for Native Language Support (NLS)                                       | package
+i  | gio-branding-openSUSE                      | openSUSE definitions of default settings and applications                     | package
+i+ | git                                        | Fast, scalable, distributed revision control system                           | package
+i  | git-core                                   | Core git tools                                                                | package
+i+ | git-lfs                                    | Git extension for versioning large files                                      | package
+i+ | glib2-devel                                | Development files for glib, a general-purpose utility library                 | package
+i  | glib2-tools                                | Tools from glib2, a general-purpose utility library                           | package
+i+ | glibc                                      | Standard Shared Libraries (from the GNU C Library)                            | package
+i  | glibc-devel                                | Include Files and Libraries Mandatory for Development                         | package
+i  | glibc-gconv-modules-extra                  | Non-essential gconv modules                                                   | package
+i+ | glibc-locale                               | Locale Data for Localized Programs                                            | package
+i+ | glibc-locale-base                          | en_US Locale Data for Localized Programs                                      | package
+i  | glycin-loaders                             | Sandboxed image rendering                                                     | package
+i  | gmp-devel                                  | Include Files and Libraries for Development with the GNU MP Library           | package
+i  | gnutls                                     | The GNU Transport Layer Security Library                                      | package
+i  | go1.27                                     | A compiled, garbage-collected, concurrent programming language                | package
+i+ | gperf                                      | A Compiler Tool for Generating Perfect Hash Functions                         | package
+i  | gpg2                                       | File encryption, decryption, signature creation and verification utility      | package
+i+ | gpgme-devel                                | Development files for GPGME, a C library for accessing GnuPG                  | package
+i+ | graphviz                                   | Graph Visualization Tools                                                     | package
+i  | graphviz-gd                                | Graphviz plugin for renderers based on gd                                     | package
+i  | graphviz-plugins-core                      | Core plugins for graphviz                                                     | package
+i  | grep                                       | Print lines matching a pattern                                                | package
+i  | groff                                      | GNU troff Document Formatting System                                          | package
+i  | gstreamer                                  | Streaming-Media Framework Runtime                                             | package
+i  | gstreamer-plugins-base                     | GStreamer Streaming-Media Framework Plug-Ins                                  | package
+i  | gtk3-data                                  | Data files for the GTK+ toolkit library v3                                    | package
+i  | gtk3-schema                                | Config schema for the GTK+ toolkit library v3                                 | package
+i  | gtk3-tools                                 | Auxiliary utilities for the GTK+ toolkit library v3                           | package
+i  | gtk4-schema                                | Config schema for the GTK+ toolkit library v4                                 | package
+i  | gtk4-tools                                 | Auxiliary utilities for the GTK+ toolkit library v4                           | package
+i+ | gzip                                       | GNU Zip Compression Utilities                                                 | package
+i  | hicolor-icon-theme                         | Fallback Icon Theme                                                           | package
+i+ | host-spawn                                 | A reimplementation of flatpak-spawn --host                                    | package
+i+ | hostname                                   | Utility to Set/Show the Host Name or Domain Name                              | package
+i  | hwdata                                     | Hardware identification and configuration data                                | package
+i  | info                                       | A Stand-Alone Terminal-Based Info Browser                                     | package
+i+ | iputils                                    | IPv4 and IPv6 Networking Utilities                                            | package
+i  | iso_ent                                    | Character Entity Sets for ISO 8879:1986                                       | package
+i+ | itstool                                    | Tool to translate XML documents using PO files                                | package
+i+ | jansson                                    | C library for encoding, decoding, and manipulating JSON data                  | package
+i+ | jansson-devel                              | Development files for jansson                                                 | package
+i  | jitterentropy-devel                        | Jitter entropy generator development header and library                       | package
+i+ | json-glib-devel                            | Development files for libjson-glib                                            | package
+i  | kbd                                        | Keyboard and Font Utilities                                                   | package
+i+ | keyutils                                   | Linux Key Management Utilities                                                | package
+i  | keyutils-devel                             | Development package for building linux key management utilities               | package
+i  | krb5                                       | MIT Kerberos5 implementation                                                  | package
+i  | krb5-devel                                 | Development files for MIT Kerberos5                                           | package
+i  | leancrypto-devel                           | Development files for leancrypto, a cryptographic library                     | package
+i+ | less                                       | Text File Browser and Pager Similar to more                                   | package
+i+ | libacl-devel                               | Header files for the POSIX ACL library                                        | package
+i  | libacl1                                    | A dynamic library for accessing POSIX Access Control Lists                    | package
+i  | libalternatives1                           | Runtime for libalternatives                                                   | package
+i  | libaom3                                    | AV1 codec library                                                             | package
+i+ | libarchive-devel                           | Development files for libarchive                                              | package
+i  | libarchive13                               | Library to work with several different streaming archive formats              | package
+i  | libasan8                                   | The GNU Compiler Address Sanitizer Runtime Library                            | package
+i  | libasm1                                    | A collection of utilities and DSOs to handle compiled objects                 | package
+i  | libasound2                                 | Advanced Linux Sound Architecture Library                                     | package
+i  | libassuan-devel                            | IPC library used by GnuPG version 2                                           | package
+i  | libassuan9                                 | IPC library used by GnuPG version 2                                           | package
+i  | libatk-1_0-0                               | An Accessibility Toolkit                                                      | package
+i  | libatk-bridge-2_0-0                        | ATK/D-Bus bridging library                                                    | package
+i  | libatomic1                                 | The GNU Compiler Atomic Operations Runtime Library                            | package
+i  | libatspi0                                  | Assistive Technology Service Provider Interface                               | package
+i  | libattr1                                   | A dynamic library for filesystem extended attribute support                   | package
+i  | libaudit1                                  | Library for interfacing with the kernel audit subsystem                       | package
+i  | libaugeas0                                 | A library for changing configuration files                                    | package
+i  | libavahi-client3                           | D-Bus Service for Zeroconf and Bonjour                                        | package
+i  | libavahi-common3                           | D-Bus Service for Zeroconf and Bonjour                                        | package
+i  | libavahi-core7                             | D-Bus Service for Zeroconf and Bonjour                                        | package
+i  | libavif16                                  | Shared library from libavif                                                   | package
+i  | libblkid-devel                             | Development files for the filesystem detection library                        | package
+i  | libblkid1                                  | Filesystem detection library                                                  | package
+i  | libboost_atomic1_93_0                      | Boost.Atomic runtime library                                                  | package
+i  | libboost_atomic1_93_0-devel                | Development headers for Boost.Atomic                                          | package
+i  | libboost_chrono1_93_0                      | The Boost::Chrono runtime library                                             | package
+i  | libboost_chrono1_93_0-devel                | Development headers for Boost.Chrono library                                  | package
+i  | libboost_container1_93_0-devel             | Development headers for Boost.Container                                       | package
+i  | libboost_context1_93_0                     | Boost.Context runtime library                                                 | package
+i  | libboost_context1_93_0-devel               | Development headers for Boost.Context                                         | package
+i  | libboost_coroutine1_93_0                   | Boost::Coroutine runtime library                                              | package
+i  | libboost_coroutine1_93_0-devel             | Development headers for Boost.Coroutine                                       | package
+i  | libboost_date_time1_93_0                   | Boost.DateTime runtime library                                                | package
+i  | libboost_date_time1_93_0-devel             | Development headers for Boost.DateTime library                                | package
+i+ | libboost_headers-devel                     | Development headers for Boost                                                 | package
+i  | libboost_headers1_93_0-devel               | Development headers for Boost                                                 | package
+i+ | libboost_program_options-devel             | Development headers for Boost.ProgramOptions library                          | package
+i  | libboost_program_options1_93_0             | Boost.ProgramOptions runtime library                                          | package
+i  | libboost_program_options1_93_0-devel       | Development headers for Boost.ProgramOptions library                          | package
+i  | libboost_regex1_93_0                       | Boost.Regex runtime library                                                   | package
+i  | libboost_regex1_93_0-devel                 | Development headers for Boost.Regex library                                   | package
+i+ | libboost_test-devel                        | Development headers for Boost.Test library                                    | package
+i  | libboost_test1_93_0                        | Boost.Test runtime library                                                    | package
+i  | libboost_test1_93_0-devel                  | Development headers for Boost.Test library                                    | package
+i+ | libboost_thread-devel                      | Development headers for Boost.Thread library                                  | package
+i  | libboost_thread1_93_0                      | Boost.Thread runtime libraries                                                | package
+i  | libboost_thread1_93_0-devel                | Development headers for Boost.Thread library                                  | package
+i  | libbrotli-devel                            | Development and Header Files for Brotli Compression                           | package
+i  | libbrotlicommon1                           | Common Library for Brotli Compression                                         | package
+i  | libbrotlidec1                              | Library for Brotli Decompression                                              | package
+i  | libbrotlienc1                              | Library for Brotli Compression                                                | package
+i  | libbz2-1                                   | The bzip2 runtime library                                                     | package
+i  | libbz2-devel                               | The bzip2 runtime library development files                                   | package
+i  | libcairo-gobject2                          | Vector Graphics Library with Cross-Device Output Support                      | package
+i  | libcairo-script-interpreter2               | Vector Graphics Library with Cross-Device Output Support                      | package
+i  | libcairo2                                  | Vector Graphics Library with Cross-Device Output Support                      | package
+i+ | libcap-devel                               | Development files for libcap                                                  | package
+i  | libcap-ng0                                 | An alternate Linux/POSIX capabilities library                                 | package
+i  | libcap2                                    | Library for Capabilities (linux-privs) Support                                | package
+i  | libcares2                                  | Library for asynchronous name resolves                                        | package
+i  | libcbor0_15                                | Library for parsing Concise Binary Object Representation (CBOR)               | package
+i  | libcdt6                                    | Container data types for Graphviz                                             | package
+i  | libcgraph10                                | Library for graph programming                                                 | package
+i  | libclang-cpp23                             | Clang full C++ API                                                            | package
+i  | libclang13                                 | Clang stable C API for indexing and code completion                           | package
+i  | libclang_rt23                              | Clang shared runtime libraries                                                | package
+i  | libcloudproviders0                         | Library to integrate cloud storage providers                                  | package
+i  | libcolord2                                 | Library for managing color devices                                            | package
+i  | libcom_err-devel                           | Development files for libcom_err                                              | package
+i  | libcom_err2                                | E2fsprogs error reporting library                                             | package
+i  | libcrypt1                                  | Extended crypt library for DES, MD5, Blowfish and others                      | package
+i  | libctf-nobfd0                              | Compact C Type Format library (runtime, no BFD dependency)                    | package
+i  | libctf0                                    | Compact C Type Format library (runtime, BFD dependency)                       | package
+i  | libcups2                                   | HTTP/IPP communication and printer queue and job library                      | package
+i+ | libcurl-devel                              | Development files for the curl library                                        | package
+i+ | libcurl-mini4                              | Library for transferring data from URLs                                       | package
+i  | libdaemon0                                 | Lightweight C library That Eases the Writing of UNIX Daemons                  | package
+i  | libdatrie1                                 | Double-Array Trie Library                                                     | package
+i  | libdav1d7                                  | AV1 decoder library                                                           | package
+i  | libdbus-1-3                                | Library package for D-Bus                                                     | package
+i  | libdisplay-info3                           | EDID and DisplayID library                                                    | package
+i  | libdrm2                                    | Userspace Interface for Kernel DRM Services                                   | package
+i  | libdrm_amdgpu1                             | Userspace interface for Kernel DRM services for AMD Radeon chips              | package
+i  | libdrm_intel1                              | Userspace interface for Kernel DRM services for Intel chips                   | package
+i  | libduktape207                              | The core library for duktape                                                  | package
+i+ | libdw-devel                                | Development files for libdw                                                   | package
+i  | libdw1                                     | Library to access DWARF debugging information                                 | package
+i  | libeconf-devel                             | Development files for libeconf                                                | package
+i  | libeconf0                                  | Enhanced config file parser ala systemd                                       | package
+i  | libedit0                                   | Command Line Editing and History Library                                      | package
+i+ | libelf-devel                               | Development files for libelf                                                  | package
+i  | libelf1                                    | Library to read and write ELF files                                           | package
+i  | libepoxy0                                  | OpenGL function pointer management library                                    | package
+i  | libevent-2_1-7                             | An event notification library                                                 | package
+i  | libexpat-devel                             | Development files for expat, an XML parser toolkit                            | package
+i  | libexpat1                                  | XML Parser Toolkit                                                            | package
+i  | libexslt0                                  | EXSLT Library                                                                 | package
+i  | libext2fs-devel                            | Development files for libext2fs                                               | package
+i  | libext2fs2                                 | Ext2fs library                                                                | package
+i  | libfa1                                     | Finite automaton library for Augeas                                           | package
+i+ | libfcgi0                                   | A scalable, open extension to CGI - System library                            | package
+i  | libfdisk1                                  | Filesystem detection library                                                  | package
+i  | libffi-devel                               | Include files for development with libffi                                     | package
+i  | libffi8                                    | Foreign Function Interface Library                                            | package
+i  | libfido2-1                                 | FIDO U2F and FIDO 2.0 protocols                                               | package
+i  | libfontconfig1                             | Library for font configuration                                                | package
+i  | libfreetype6                               | A TrueType Font Library                                                       | package
+i  | libfribidi0                                | An implementation of the Unicode BiDi algorithm                               | package
+i  | libfuse3-4                                 | Library of FUSE, the User space File System for GNU/Linux and BSD             | package
+i  | libgbm1                                    | Generic buffer management API                                                 | package
+i  | libgcc_s1                                  | C compiler runtime library                                                    | package
+i+ | libgcrypt-devel                            | The GNU Crypto Library                                                        | package
+i  | libgcrypt20                                | The GNU Crypto Library                                                        | package
+i  | libgd3                                     | A Drawing Library for Programs That Use PNG and JPEG Output                   | package
+i  | libgdbm6                                   | GNU dbm key/data database                                                     | package
+i  | libgdbm_compat4                            | GNU dbm key/data database compat wrapper                                      | package
+i  | libgdk_pixbuf-2_0-0                        | An image loading library                                                      | package
+i  | libgio-2_0-0                               | A virtual file system library API                                             | package
+i  | libgirepository-2_0-0                      | Object-Oriented Framework for C                                               | package
+i  | libglib-2_0-0                              | General-Purpose Utility Library                                               | package
+i  | libglvnd                                   | The GL Vendor-Neutral Dispatch library                                        | package
+i  | libglycin-2-0                              | Shared library for libglycin                                                  | package
+i  | libglycin-devel                            | Development Files for libglycin                                               | package
+i  | libgmodule-2_0-0                           | General-Purpose Utility Library -- Library for Modules                        | package
+i  | libgmp10                                   | A library for calculating huge numbers                                        | package
+i  | libgmpxx4                                  | C++ bindings for the GNU MP Library                                           | package
+i  | libgnutls-dane0                            | DANE support for the GNU Transport Layer Security Library                     | package
+i+ | libgnutls-devel                            | Development package for the GnuTLS C API                                      | package
+i  | libgnutls30                                | The GNU Transport Layer Security Library                                      | package
+i  | libgobject-2_0-0                           | Object-Oriented Framework for C                                               | package
+i  | libgomp1                                   | The GNU compiler collection OpenMP runtime library                            | package
+i  | libgpg-error-devel                         | Development package for libgpg-error                                          | package
+i  | libgpg-error0                              | Library That Defines Common Error Values for All GnuPG Components             | package
+i  | libgpgme45                                 | Programmatic library interface to GnuPG                                       | package
+i  | libgraphene-1_0-0                          | Thin type layer for graphic libraries                                         | package
+i  | libgraphite2-3                             | Text categorization library                                                   | package
+i  | libgstallocators-1_0-0                     | GStreamer Streaming-Media Framework Plug-Ins                                  | package
+i  | libgstapp-1_0-0                            | GStreamer Streaming-Media Framework Plug-Ins                                  | package
+i  | libgstaudio-1_0-0                          | GStreamer Streaming-Media Framework Plug-Ins                                  | package
+i  | libgstgl-1_0-0                             | GStreamer Streaming-Media Framework Plug-Ins                                  | package
+i  | libgstpbutils-1_0-0                        | GStreamer Streaming-Media Framework Plug-Ins                                  | package
+i  | libgstplay-1_0-0                           | GStreamer Streaming-Media Framework Plug-Ins                                  | package
+i  | libgstreamer-1_0-0                         | Streaming-Media Framework Runtime                                             | package
+i  | libgstriff-1_0-0                           | GStreamer Streaming-Media Framework Plug-Ins                                  | package
+i  | libgsttag-1_0-0                            | GStreamer Streaming-Media Framework Plug-Ins                                  | package
+i  | libgstvideo-1_0-0                          | GStreamer Streaming-Media Framework Plug-Ins                                  | package
+i  | libgthread-2_0-0                           | Portable API from glib wrapping system threads                                | package
+i  | libgtk-3-0                                 | The GTK+ toolkit library (version 3)                                          | package
+i  | libgtk-4-1                                 | The GTK+ toolkit library (version 4)                                          | package
+i  | libgts-0_7-5                               | GTS Runtime Library                                                           | package
+i  | libgudev-1_0-0                             | GObject library, to access udev device information                            | package
+i+ | libgudev-1_0-devel                         | Devel package for libgudev                                                    | package
+i  | libgvc7                                    | Graphviz context library                                                      | package
+i  | libgvpr2                                   | Library for graph filtering                                                   | package
+i  | libharfbuzz-subset0                        | An OpenType text shaping engine                                               | package
+i  | libharfbuzz0                               | An OpenType text shaping engine                                               | package
+i  | libheif1                                   | HEIF/AVIF file format decoder and encoder                                     | package
+i  | libhiredis1_5_0                            | Shared library for hiredis                                                    | package
+i  | libhogweed7                                | Cryptographic Library for Public Key Algorithms                               | package
+i  | libhwasan0                                 | The GNU Compiler Hardware-assisted Address Sanitizer Runtime Library          | package
+i  | libhwy1                                    | Efficient and performance-portable SIMD                                       | package
+i  | libicu-devel                               | Development files for the ICU library                                         | package
+i  | libicu79                                   | International Components for Unicode                                          | package
+i  | libicu79-ledata                            | Rule databases and tables for ICU                                             | package
+i  | libidn2-0                                  | Support for Internationalized Domain Names (IDN)                              | package
+i  | libidn2-devel                              | Include Files and Libraries mandatory for Development                         | package
+i  | libisl23                                   | The ISL shared library                                                        | package
+i  | libitm1                                    | The GNU Compiler Transactional Memory Runtime Library                         | package
+i  | libjansson4                                | C library for encoding, decoding and manipulating JSON data                   | package
+i  | libjbig2                                   | JBIG1 lossless image compression library                                      | package
+i  | libjitterentropy3                          | Jitter entropy generator shared library                                       | package
+i  | libjpeg8                                   | A SIMD-accelerated JPEG compression/decompression library                     | package
+i  | libjson-glib-1_0-0                         | Library for JavaScript Object Notation format                                 | package
+i  | libjsoncpp27                               | Shared library for jsoncpp                                                    | package
+i  | libjxl0_13                                 | Library for encoding and decoding JPEG XL raster graphic images               | package
+i  | libkbdfile1                                | File I/O library for kbd utilities                                            | package
+i  | libkeymap1                                 | Keymap library for kbd utilities                                              | package
+i  | libkeyutils1                               | Key utilities library                                                         | package
+i  | libkfont0                                  | Font I/O library for kbd utilities                                            | package
+i+ | libkmod-devel                              | Development files for libkmod                                                 | package
+i  | libkmod2                                   | Library to interact with Linux kernel modules                                 | package
+i  | libksba8                                   | A X.509 Library                                                               | package
+i  | liblastlog2-2                              | Library to report most recent login of users                                  | package
+i  | liblcms2-2                                 | Libraries for the Little CMS Engine                                           | package
+i  | libldap2                                   | OpenLDAP Client Libraries                                                     | package
+i  | libleancrypto-fips1                        | Cryptographic library with stack-only support and PQC-safe algorithms         | package
+i  | libleancrypto1                             | Cryptographic library with stack-only support and PQC-safe algorithms         | package
+i  | libLerc4                                   | Shared library for lerc                                                       | package
+i  | libLLVM23                                  | Libraries for LLVM                                                            | package
+i  | liblsan0                                   | The GNU Compiler Leak Sanitizer Runtime Library                               | package
+i  | libltdl7                                   | Libtool Runtime Library                                                       | package
+i  | liblua5_5-5                                | The Lua integration library                                                   | package
+i  | libluajit-5_1-2                            | Library for LuaJIT2 compiler                                                  | package
+i  | liblz1                                     | LZMA Compression and Decompression Library                                    | package
+i  | liblz4-1                                   | Hash-based predictive Lempel–Ziv compressor                                   | package
+i  | liblzma5                                   | Lempel–Ziv–Markov chain algorithm compression library                         | package
+i  | liblzo2-2                                  | A Real-Time Data Compression Library                                          | package
+i  | libmagic1                                  | Library for heuristic file type identification                                | package
+i+ | libmbim                                    | Mobile Broadband Interface Model (MBIM) protocol                              | package
+i+ | libmbim-devel                              | Mobile Broadband Interface Model (MBIM) protocol - Development files          | package
+i  | libmetalink3                               | Metalink Library                                                              | package
+i  | libmount-devel                             | Development files for libmount                                                | package
+i  | libmount1                                  | Device mount library                                                          | package
+i  | libmpc3                                    | MPC multiple-precision complex shared library                                 | package
+i  | libmpdec4                                  | C library for arbitrary precision decimal floating point arithmetic           | package
+i  | libmpfr6                                   | The GNU multiple-precision floating-point shared library                      | package
+i+ | libmspack-devel                            | Static libraries, header files and documentation for libmspack                | package
+i  | libmspack0                                 | Library That Implements Different Microsoft Compressions                      | package
+i  | libncurses6                                | Terminal control library                                                      | package
+i  | libncurses_c++6                            | Terminal control library                                                      | package
+i+ | libndp                                     | Library for Neighbor Discovery Protocol                                       | package
+i+ | libndp-devel                               | Libraries and header files for libndp development                             | package
+i  | libnettle-devel                            | Cryptographic Library                                                         | package
+i  | libnettle9                                 | Cryptographic Library                                                         | package
+i  | libnewt0_52                                | Shared libraries for Nifty Erik's Windowing Toolkit                           | package
+i  | libnghttp2-14                              | Shared library for nghttp2                                                    | package
+i  | libnghttp2-devel                           | Development files for nghttp2                                                 | package
+i  | libnghttp3-9                               | Hypertext Transfer Protocol version 3 implementation                          | package
+i  | libngtcp2-16                               | Implementation of the IETF QUIC protocol                                      | package
+i  | libngtcp2_crypto_ossl-devel                | OpenSSL Development files for ngtcp2                                          | package
+i  | libngtcp2_crypto_ossl0                     | The ngtcp2 crypto API with OpenSSL as a backend                               | package
+i  | libnl-config                               | Name maps for libnl                                                           | package
+i  | libnl3-200                                 | Convenience library for working with Netlink sockets                          | package
+i+ | libnl3-devel                               | Libraries and headers for libnl                                               | package
+i  | libnpth0                                   | GNU Portable Threads library                                                  | package
+i  | libnss_usrfiles2                           | NSS usrfiles plugin for glibc                                                 | package
+i  | libogg0                                    | Ogg Bitstream Library                                                         | package
+i  | libopenssl-3-devel                         | Development files for OpenSSL                                                 | package
+i  | libopenssl-3-fips-provider                 | OpenSSL FIPS provider                                                         | package
+i+ | libopenssl-devel                           | Include Files and Libraries mandatory for Development                         | package
+i  | libopenssl3                                | Secure Sockets and Transport Layer Security                                   | package
+i  | libopus0                                   | Opus Audio Codec Library                                                      | package
+i  | liborc-0_4-0                               | The Oil Runtime Compiler Library                                              | package
+i  | libp11-kit0                                | Library to work with PKCS#11 modules                                          | package
+i  | libpango-1_0-0                             | Library for Layout and Rendering of Text                                      | package
+i  | libpathplan4                               | Library for finding smooth shortest paths                                     | package
+i  | libpciaccess0                              | Generic PCI access library                                                    | package
+i  | libpcre2-8-0                               | A library for Perl-compatible regular expressions                             | package
+i  | libpcre2-16-0                              | A library for Perl-compatible regular expressions                             | package
+i  | libpcre2-32-0                              | A library for Perl-compatible regular expressions                             | package
+i  | libpcre2-posix3                            | A library for Perl-compatible regular expressions                             | package
+i  | libpipeline1                               | A pipeline manipulation library                                               | package
+i  | libpixman-1-0                              | Pixel manipulation library                                                    | package
+i  | libpkgconf7                                | Backend library for pkgconf                                                   | package
+i  | libpng16-16                                | Library for the Portable Network Graphics Format (PNG)                        | package
+i+ | libpolkit-agent-1-0                        | PolicyKit Authorization Framework -- Agent Library                            | package
+i  | libpolkit-gobject-1-0                      | PolicyKit Authorization Framework -- GObject Library                          | package
+i  | libpopt0                                   | A C library for parsing command line parameters                               | package
+i  | libproc2-1                                 | The procps library                                                            | package
+i  | libprotobuf-c1                             | C bindings for Google's Protocol Buffers                                      | package
+i+ | libproxy-devel                             | Development files for libproxy, a library to do PAC/WPAD                      | package
+i  | libproxy1                                  | Automatic proxy configuration management for applications                     | package
+i  | libpsl-devel                               | Development files for libpsl                                                  | package
+i  | libpsl5                                    | C library for the Publix Suffix List                                          | package
+i  | libpsx2                                    | Library for Capabilities (linux-privs) Support                                | package
+i  | libpxbackend-1_0                           | Backend library for libproxy, handles plugin loading                          | package
+i  | libpython3_13-1_0                          | Python Interpreter shared library                                             | package
+i+ | libqmi                                     | GLib-based library for QMI protocol devices                                   | package
+i+ | libqmi-devel                               | Development files for the QMI device control library                          | package
+i  | librav1e0_8                                | AV1 encoder library                                                           | package
+i  | libreadline8                               | The Readline Library                                                          | package
+i  | librhash1                                  | LibRHash Shared Library                                                       | package
+i  | librpmbuild10                              | Library for building RPM packages                                             | package
+i  | librsvg-2-2                                | A Library for Rendering SVG Data                                              | package
+i  | libruby4_0-4_0                             | Dynamic runtime library for Ruby                                              | package
+i  | libsasl2-3                                 | Simple Authentication and Security Layer (SASL) library                       | package
+i+ | libseccomp-devel                           | Development files for libseccomp, an enhanced Seccomp (mode 2) helper library | package
+i  | libseccomp2                                | An enhanced Seccomp (mode 2) helper library                                   | package
+i  | libselinux-devel                           | Development files for the SELinux runtime library                             | package
+i  | libselinux1                                | SELinux runtime library                                                       | package
+i  | libsemanage-conf                           | Configuration for the SELinux policy management library                       | package
+i+ | libsemanage-devel                          | Header files and libraries for SELinux's policy management libary             | package
+i  | libsemanage2                               | SELinux policy management library                                             | package
+i  | libsepol-devel                             | Development files for SELinux's binary policy manipulation library            | package
+i  | libsepol2                                  | SELinux binary policy manipulation library                                    | package
+i  | libsframe3                                 | SFrame stack trace format library (runtime)                                   | package
+i  | libsha1detectcoll1                         | Library that can detect SHA-1 collisions                                      | package
+i  | libsharpyuv0                               | Library for sharpening YUV option in WebP                                     | package
+i+ | libsigc++2-devel                           | Typesafe Signal Framework for C++                                             | package
+i  | libsigc-2_0-0                              | Typesafe Signal Framework for C++                                             | package
+i  | libsimdutf39                               | Shared libraries for simdutf                                                  | package
+i  | libslang2                                  | Programming Library and Embeddable Extension Language                         | package
+i  | libsmartcols1                              | Column-based text sort engine                                                 | package
+i  | libsodium26                                | Portable NaCl-based crypto library                                            | package
+i+ | libsolv-devel                              | Development files for libsolv, a package solver                               | package
+i+ | libsolv-devel-static                       | Development files for libsolv, a package solver                               | package
+i  | libsolv-tools-base                         | Utilities used by libzypp to manage .solv files                               | package
+i  | libsolv1                                   | Package dependency solver using a satisfiability algorithm                    | package
+i  | libSPIRV-Tools-2026_5_rc1                  | SPIR-V tool component library                                                 | package
+i  | libsqlite3-0                               | Shared libraries for the Embeddable SQL Database Engine                       | package
+i  | libssh-config                              | SSH library configuration files                                               | package
+i  | libssh-devel                               | SSH library development headers                                               | package
+i  | libssh4                                    | SSH library                                                                   | package
+i  | libstdc++-devel                            | The system GNU C++ development files                                          | package
+i  | libstdc++6                                 | The standard C++ shared library                                               | package
+i  | libstdc++6-devel-gcc16                     | Include Files and Libraries mandatory for Development                         | package
+i  | libsubid6                                  | A library to manage subordinate uid and gid ranges                            | package
+i  | libSvtAv1Enc4                              | An AV1 decoder/encoder for video streams                                      | package
+i  | libsystemd0                                | Component library for systemd                                                 | package
+i  | libtasn1-6                                 | ASN.1 parsing library                                                         | package
+i  | libtasn1-devel                             | Development files for the ASN.1 parsing library                               | package
+i  | libtdb1                                    | Samba Trivial Database                                                        | package
+i  | libtextstyle0                              | Provides text styling for console output                                      | package
+i  | libthai-data                               | Data files for the Thai language support library                              | package
+i  | libthai0                                   | Thai Language Support Routines                                                | package
+i  | libtheoradec2                              | Theora video decompression library                                            | package
+i  | libtheoraenc2                              | Theora video compression library                                              | package
+i  | libtiff6                                   | The Tiff Library (with JPEG and compression support)                          | package
+i+ | libtirpc-devel                             | Development files for the Transport Independent RPC Library                   | package
+i  | libtirpc-netconfig                         | Netconfig configuration file for TI-RPC Library                               | package
+i  | libtirpc3                                  | Transport Independent RPC Library                                             | package
+i+ | libtool                                    | A Tool to Build Shared Libraries                                              | package
+i  | libtracker-sparql-3_0-0                    | Sparql library for tinysparql                                                 | package
+i  | libtsan2                                   | The GNU Compiler Thread Sanitizer Runtime Library                             | package
+i  | libubsan1                                  | The GNU Compiler Undefined Sanitizer Runtime Library                          | package
+i  | libudev1                                   | Dynamic library to access udev device information                             | package
+i  | libunbound8                                | Shared library from unbound                                                   | package
+i  | libunistring5                              | GNU Unicode string library                                                    | package
+i  | libunwind8                                 | Call chain detection library for process self-inspection                      | package
+i  | libusb-1_0-0                               | USB Library                                                                   | package
+i+ | libuuid-devel                              | Development files for libuuid                                                 | package
+i  | libuuid1                                   | Library to generate UUIDs                                                     | package
+i  | libuv1                                     | Asychronous I/O support library                                               | package
+i  | libverto-devel                             | Development files for libverto                                                | package
+i  | libverto1                                  | Runtime libraries for libverto                                                | package
+i  | libvmaf3                                   | Perceptual video quality assessment algorithm                                 | package
+i  | libvorbis0                                 | The Vorbis General Audio Compression Codec                                    | package
+i  | libvorbisenc2                              | The Vorbis General Audio Compression Codec                                    | package
+i+ | libvte-2_91-0                              | Terminal Emulator Library                                                     | package
+i+ | libvulkan1                                 | The Vulkan 3D graphics and compute API                                        | package
+i+ | libvulkan_intel                            | Mesa vulkan driver for Intel GPU                                              | package
+i  | libvulkan_lvp                              | Mesa vulkan driver for LVP                                                    | package
+i+ | libvulkan_radeon                           | Mesa vulkan driver for AMD GPU                                                | package
+i  | libwayland-client0                         | Wayland core client library                                                   | package
+i  | libwayland-cursor0                         | Wayland cursor library                                                        | package
+i  | libwayland-egl1                            | Additional EGL functions for Wayland                                          | package
+i  | libwebp7                                   | Library for the WebP graphics format                                          | package
+i  | libX11-6                                   | Core X11 protocol client library                                              | package
+i  | libX11-data                                | Shared data for the Core X11 protocol library                                 | package
+i  | libX11-xcb1                                | XCB X11 protocol client library                                               | package
+i+ | libXau-devel                               | Development files for the X11 authorization protocol library                  | package
+i  | libXau6                                    | X11 authorization protocol library                                            | package
+i  | libxcb-dri3-0                              | X11 DRI3 Extension C library                                                  | package
+i  | libxcb-glx0                                | X11 GLX Extension C library                                                   | package
+i  | libxcb-present0                            | X11 Present Extension C library                                               | package
+i  | libxcb-randr0                              | X11 RandR Extension C library                                                 | package
+i  | libxcb-render0                             | X11 Render Extension C library                                                | package
+i  | libxcb-shm0                                | X11 Shared Memory Extension C library                                         | package
+i  | libxcb-sync1                               | X11 Sync Extension C library                                                  | package
+i  | libxcb-xfixes0                             | X11 Xfixes Extension C library                                                | package
+i  | libxcb1                                    | X11 core protocol C library                                                   | package
+i  | libXcomposite1                             | X11 protocol Composite extension client library                               | package
+i  | libxcrypt-devel                            | Development files for libxcrypt                                               | package
+i  | libXcursor1                                | X Window System Cursor management library                                     | package
+i  | libXdamage1                                | X Damage Extension library                                                    | package
+i  | libxdot5                                   | Library for parsing and deparsing of xdot operations                          | package
+i  | libXext6                                   | Common extensions to the X11 protocol                                         | package
+i  | libXfixes3                                 | X11 miscellaneous "fixes" extension library                                   | package
+i  | libXft2                                    | X FreeType library                                                            | package
+i  | libXi6                                     | X Input Extension library                                                     | package
+i  | libXinerama1                               | Xinerama extension to the X11 Protocol                                        | package
+i  | libxkbcommon0                              | Library for handling xkb descriptions                                         | package
+i  | libxml2-16                                 | A Library to Manipulate XML Files                                             | package
+i+ | libxml2-devel                              | Development files for libxml2, an XML manipulation library                    | package
+i  | libxml2-tools                              | Tools using libxml                                                            | package
+i  | libXmuu1                                   | More miscellaneous utility routines for X                                     | package
+i  | libXpm4                                    | X Pixmap image file format library                                            | package
+i  | libXrandr2                                 | X Resize, Rotate and Reflection extension library                             | package
+i  | libXrender1                                | X Rendering Extension library                                                 | package
+i  | libxshmfence1                              | A tiny library that exposes a event API on top of Linux futexes               | package
+i+ | libxslt-tools                              | Extended Stylesheet Language (XSL) Transformation utilities                   | package
+i  | libxslt1                                   | XSL Transformation Library                                                    | package
+i  | libXv1                                     | X Video extension library                                                     | package
+i  | libXxf86vm1                                | XFree86-VidMode X extension library                                           | package
+i  | libxxhash0                                 | Non-cryptographic hash algorithm                                              | package
+i  | libyaml-0-2                                | A YAML parser and emitter written in C                                        | package
+i  | libyaml-cpp0_9                             | YAML parser and emitter in C++                                                | package
+i+ | libyaml-devel                              | Development files for libyaml                                                 | package
+i  | libyuv0                                    | YUV scaling and conversion library                                            | package
+i  | libz-ng-compat1                            | Zlib replacement with SIMD optimizations                                      | package
+i  | libz1                                      | Library implementing the DEFLATE compression algorithm                        | package
+i+ | libzck-devel                               | Headers for building against zchunk                                           | package
+i  | libzck1                                    | Zchunk library                                                                | package
+i  | libzio1                                    | A Library for Accessing Compressed Text Files                                 | package
+i  | libzstd-devel                              | Development files for the Zstd compression library                            | package
+i  | libzstd1                                   | Zstd compression library                                                      | package
+i  | libzypp                                    | Library for package, patch, pattern and product management                    | package
+i+ | libzypp-devel                              | Header files for libzypp, a library for package management                    | package
+i  | linux-glibc-devel                          | Linux headers for userspace development                                       | package
+i  | lld                                        | Linker for Clang/LLVM                                                         | package
+i  | lld23                                      | Linker for Clang/LLVM                                                         | package
+i  | login_defs                                 | The login.defs configuration file                                             | package
+i  | logrotate                                  | Cron service for rotating, compressing, mailing and removing system log files | package
+i+ | lsb-release                                | Linux Standard Base Release Tools                                             | package
+i+ | lsof                                       | A Program That Lists Information about Files Opened by Processes              | package
+i  | lua-interpreter                            | Shared superstructure for Lua interpreters                                    | package
+i  | lua-macros                                 | Macros for lua language                                                       | package
+i  | lua-resty-core                             | Lua API for ngx_http_lua_module and/or ngx_stream_lua_module                  | package
+i  | lua-resty-lrucache                         | Lua-land LRU cache based on the LuaJIT FFI                                    | package
+i  | lua-resty-mysql                            | Lua MySQL client driver for ngx_lua based on the cosocket API                 | package
+i  | lua-resty-redis                            | Lua redis client driver for the ngx_lua based on the cosocket API             | package
+i  | lua55                                      | Small Embeddable Language with Procedural Syntax                              | package
+i+ | lua55-devel                                | Development files for lua                                                     | package
+i  | luajit                                     | JIT compiler for Lua language                                                 | package
+i  | luajit-cjson                               | Lua JSON Encoding/Decoding                                                    | package
+i  | m4                                         | GNU m4                                                                        | package
+i  | make                                       | GNU make                                                                      | package
+i+ | man                                        | A Program for Displaying Manual Pages                                         | package
+i+ | man-pages                                  | Linux Manual Pages                                                            | package
+i  | Mesa                                       | System for rendering 3-D graphics                                             | package
+i+ | Mesa-dri                                   | DRI plug-ins for 3D acceleration                                              | package
+i  | Mesa-libEGL1                               | EGL API implementation                                                        | package
+i  | Mesa-libGL1                                | The GL/GLX runtime of the Mesa 3D graphics library                            | package
+i  | Mesa-vulkan-device-select                  | Vulkan layer to select Vulkan devices provided by Mesa                        | package
+i+ | meson                                      | Python-based build system                                                     | package
+i+ | mobile-broadband-provider-info             | Mobile Service Provider Database                                              | package
+i+ | ModemManager                               | DBus interface for modem handling                                             | package
+i+ | ModemManager-devel                         | Development files for the modem handling DBus interface                       | package
+i+ | mtr                                        | Ping and Traceroute Network Diagnostic Tool                                   | package
+i  | ncurses-devel                              | Development files for the ncurses6 terminal control library                   | package
+i  | ncurses-utils                              | Tools using the new curses libraries                                          | package
+i+ | netcfg                                     | Network Configuration Files in /etc                                           | package
+i+ | newt-devel                                 | Development files for the Newt windowing toolkit                              | package
+i  | nghttp3-devel                              | Development files for nghttp3                                                 | package
+i+ | nginx                                      | A HTTP server and IMAP/POP3 proxy server                                      | package
+i  | nginx-module-echo                          | NGINX echo module                                                             | package
+i  | nginx-module-lua                           | Embed the power of Lua into Nginx HTTP Servers                                | package
+i  | ngtcp2-devel                               | Development files for ngtcp2                                                  | package
+i+ | ninja                                      | A small build system closest in spirit to Make                                | package
+i+ | nss-mdns                                   | Host Name Resolution Via Multicast DNS (Zeroconf) for glibc                   | package
+i  | nsswitch-config                            | Handling nsswitch.conf entries                                                | package
+i+ | obs-service-cargo                          | OBS Source Service and utilities for Rust software packaging                  | package
+i+ | obs-service-download_files                 | An OBS source service: download files                                         | package
+i+ | obs-service-format_spec_file               | An OBS source service: reformats a spec file to SUSE standard                 | package
+i+ | obs-service-go_modules                     | An OBS source service: Download, verify and vendor Go module dependencies     | package
+i+ | obs-service-obs_scm                        | Creates a OBS cpio from a remote SCM resource                                 | package
+i  | obs-service-obs_scm-common                 | Common parts of SCM handling services                                         | package
+i+ | obs-service-product_converter              | An OBS source service: create product media build descriptions                | package
+i+ | obs-service-recompress                     | An OBS source service: Recompress files                                       | package
+i+ | obs-service-set_version                    | An OBS source service: Update spec file version                               | package
+i  | obs-service-source_validator               | An OBS source service: running all the osc source-validator checks            | package
+i+ | obs-service-tar                            | Creates a tar archive from local directory                                    | package
+i+ | obs-service-tar_scm                        | An OBS source service: create tar ball from svn/git/hg                        | package
+i+ | openssh-clients                            | SSH (Secure Shell) client applications                                        | package
+i  | openssh-common                             | SSH (Secure Shell) common files                                               | package
+i+ | openssl                                    | Secure Sockets and Transport Layer Security                                   | package
+i  | openssl-3                                  | Secure Sockets and Transport Layer Security                                   | package
+i+ | openSUSE-build-key                         | The public gpg keys for rpm package signature verification                    | package
+i+ | openSUSE-release                           | openSUSE Tumbleweed                                                           | package
+i+ | openSUSE-release-appliance-docker          | openSUSE Tumbleweed                                                           | package
+i+ | openSUSE-release-tools                     | Tools to aid in staging and release work for openSUSE/SUSE                    | package
+i+ | openSUSE-release-tools-pkglistgen          | Generates package lists in 000product                                         | package
+i  | openSUSE-release-tools-plat                | Platform implementations used in openSUSE-release-tools                       | package
+i  | openSUSE-release-tools-repo-checker        | Repository checker service                                                    | package
+i  | openSUSE-release-tools-scm                 | SCM implementations used in openSUSE-release-tools                            | package
+i+ | osc                                        | Command-line client for the Open Build Service                                | package
+i+ | osc-plugin-cycle                           | OSC plugin for cycle visualization                                            | package
+i+ | osc-plugin-origin                          | OSC plugin for origin management                                              | package
+i+ | osc-plugin-staging                         | OSC plugin for the staging workflow                                           | package
+i  | osclib                                     | Supplemental osc libraries                                                    | package
+i+ | ostree                                     | Operating system and container binary deployment and upgrades                 | package
+i+ | ostree-devel                               | Development files for ostree                                                  | package
+i  | p11-kit                                    | Library to work with PKCS#11 modules                                          | package
+i  | p11-kit-devel                              | Library to work with PKCS#11 modules -- Development Files                     | package
+i  | p11-kit-tools                              | Library to work with PKCS#11 modules -- Tools                                 | package
+i  | pam                                        | A Security Tool that Provides Authentication for Applications                 | package
+i  | pam-config                                 | Utility to modify common PAM configuration files                              | package
+i+ | pam-devel                                  | Include Files and Libraries for PAM Development                               | package
+i+ | pam-extra                                  | PAM module with extended dependencies                                         | package
+i  | patch                                      | GNU patch                                                                     | package
+i+ | patterns-base-fips                         | FIPS 140-3 specific packages                                                  | package
+i+ | patterns-base-minimal_base                 | Minimal Appliance Base                                                        | package
+i  | pcre2-devel                                | A library for Perl-compatible regular expressions                             | package
+i  | perl                                       | The Perl interpreter                                                          | package
+i  | perl-base                                  | The Perl interpreter                                                          | package
+i  | perl-Class-Inspector                       | Get information about a class and its structure                               | package
+i  | perl-Error                                 | Error/exception handling in an OO-ish way                                     | package
+i  | perl-File-ShareDir                         | Locate per-dist and per-module shared files                                   | package
+i  | perl-Git                                   | perl Bindings for Git                                                         | package
+i  | perl-rpm-packaging                         | RPM dependency generator for Perl                                             | package
+i  | perl-TimeDate                              | Date and time formatting subroutines                                          | package
+i  | perl-XML-NamespaceSupport                  | Simple generic namespace processor                                            | package
+i  | perl-XML-Parser                            | Perl module for parsing XML documents                                         | package
+i  | perl-XML-SAX                               | Simple API for XML                                                            | package
+i  | perl-XML-SAX-Base                          | Base class SAX Drivers and Filters                                            | package
+i  | perl-XML-SAX-Expat                         | SAX2 Driver for Expat (XML::Parser)                                           | package
+i  | perl-XML-Simple                            | An API for simple XML files                                                   | package
+i  | perl-XML-Structured                        | Simple conversion API from XML to perl structures and back                    | package
+i  | perl-YAML-LibYAML                          | Perl YAML Serialization using XS and libyaml                                  | package
+i  | permctl                                    | SUSE Linux Default Permissions tool                                           | package
+i  | permissions                                | SUSE Linux Default Permissions                                                | package
+i  | permissions-config                         | SUSE Linux Default Permissions config files                                   | package
+i+ | pigz                                       | Multi-core gzip version                                                       | package
+i  | pinentry                                   | Collection of Simple PIN or Passphrase Entry Dialogs                          | package
+i  | pkgconf                                    | Package compiler and linker metadata toolkit                                  | package
+i  | pkgconf-m4                                 | m4 macros for pkgconf                                                         | package
+i  | pkgconf-pkg-config                         | pkgconf shim to provide /usr/bin/pkg-config                                   | package
+i  | polkit                                     | PolicyKit Authorization Framework                                             | package
+i+ | polkit-devel                               | Development files for PolicyKit                                               | package
+i  | popt-devel                                 | Development files for the popt library                                        | package
+i+ | procps                                     | The ps utilities for /proc                                                    | package
+i  | psmisc                                     | Utilities for managing processes on your system                               | package
+i  | python-rpm-macros                          | RPM macros for building of Python modules                                     | package
+i  | python-rpm-packaging                       | RPM dependency generator for Python                                           | package
+i  | python313                                  | Python 3 Interpreter                                                          | package
+i  | python313-base                             | Python 3 Interpreter and Stdlib Core                                          | package
+i  | python313-bcrypt                           | BSD type 2a and 2b password hashing                                           | package
+i  | python313-certifi                          | Python package for providing Mozilla's CA Bundle                              | package
+i  | python313-cffi                             | Foreign Function Interface for Python calling C code                          | package
+i  | python313-charset-normalizer               | Python Universal Charset detector                                             | package
+i  | python313-cmdln                            | An improved cmd.py for Writing Multi-command Scripts and Shells               | package
+i  | python313-colorama                         | Cross-platform colored terminal text                                          | package
+i  | python313-cryptography                     | Python library which exposes cryptographic recipes and primitives             | package
+i  | python313-cssselect                        | CSS3 selectors for Python                                                     | package
+i  | python313-DateTime                         | Zope DateTime data type                                                       | package
+i  | python313-devel                            | Include Files and Libraries Mandatory for Building Python Modules             | package
+i+ | python313-distlib                          | Distribution utilities                                                        | package
+i  | python313-gitdb                            | Git Object Database                                                           | package
+i  | python313-GitPython                        | Python Git Library                                                            | package
+i  | python313-idna                             | Internationalized Domain Names in Applications (IDNA)                         | package
+i+ | python313-Jinja2                           | A template engine written in pure Python                                      | package
+i  | python313-libarchive-c                     | Python interface to libarchive                                                | package
+i  | python313-lxml                             | Pythonic XML processing library                                               | package
+i  | python313-MarkupSafe                       | Implements a XML/HTML/XHTML Markup safe string for Python                     | package
+i  | python313-packaging                        | Core utilities for Python packages                                            | package
+i  | python313-pycparser                        | C parser in Python                                                            | package
+i  | python313-pycurl                           | PycURL -- cURL library module                                                 | package
+i+ | python313-pyparsing                        | Grammar Parser Library for Python                                             | package
+i  | python313-python-dateutil                  | A Python Datetime Library                                                     | package
+i  | python313-pytz                             | World timezone definitions, modern and historical                             | package
+i  | python313-pyxdg                            | Implementations of freedesktop.org standards in python                        | package
+i  | python313-PyYAML                           | YAML parser and emitter for Python                                            | package
+i  | python313-requests                         | Python HTTP Library                                                           | package
+i  | python313-rpm                              | Python Bindings for Manipulating RPM Packages                                 | package
+i  | python313-ruamel.yaml                      | Python YAML parser                                                            | package
+i  | python313-ruamel.yaml.clib                 | Python YAML parser c-library                                                  | package
+i  | python313-smmap                            | A pure python implementation of a sliding window memory map manager           | package
+i  | python313-solv                             | Python bindings for the libsolv library                                       | package
+i  | python313-urllib3                          | HTTP library with thread-safe connection pooling, file post, and more         | package
+i  | python313-zope.interface                   | Interfaces for Python                                                         | package
+i+ | readline-devel                             | Development files for readline                                                | package
+i+ | rpcgen                                     | RPC protocol compiler                                                         | package
+i  | rpm                                        | The RPM Package Manager                                                       | package
+i+ | rpm-build                                  | Tools and Scripts to create rpm packages                                      | package
+i  | rpm-config-SUSE                            | SUSE specific RPM configuration files                                         | package
+i  | rpm-devel                                  | Development files for librpm                                                  | package
+i+ | rsync                                      | Versatile tool for fast incremental file transfer                             | package
+i  | ruby-common                                | Collection of scripts and macros for ruby packaging                           | package
+i  | ruby4.0                                    | An Interpreted Object-Oriented Scripting Language                             | package
+i+ | ruby4.0-rubygem-asciidoctor                | An implementation of the AsciiDoc text processor and publishing               | package
+i  | ruby4.0-rubygem-gem2rpm                    | Generate rpm specfiles from gems                                              | package
+i  | rust                                       | A systems programming language                                                | package
+i  | rust1.100                                  | A systems programming language                                                | package
+i  | sed                                        | A Stream-Oriented Non-Interactive Text Editor                                 | package
+i  | sgml-skel                                  | Helper Scripts for the SGML System                                            | package
+i+ | shadow                                     | Utilities to Manage User and Group Accounts                                   | package
+i  | shadow-pw-mgmt                             | Tools to manage user account data                                             | package
+i  | shared-mime-info                           | Shared MIME Database                                                          | package
+i  | slang-devel                                | Programming Library and Embeddable Extension Language - Development Package   | package
+i  | soelim-common                              | Common package for soelim alternatives                                        | package
+i+ | squid                                      | Caching and forwarding HTTP web proxy                                         | package
+i+ | sudo                                       | Execute some commands as root                                                 | package
+i+ | system-group-wheel                         | System group 'wheel'                                                          | package
+i  | system-user-ftp                            | System user and group ftp                                                     | package
+i  | system-user-lp                             | System user lp                                                                | package
+i  | system-user-man                            | System user and group 'man'                                                   | package
+i+ | system-user-nobody                         | System user and group nobody                                                  | package
+i  | system-user-root                           | System user and group root                                                    | package
+i+ | systemd                                    | A System and Session Manager                                                  | package
+i  | systemd-default-settings                   | Generic SUSE Customization of systemd defaults                                | package
+i  | systemd-default-settings-branding-openSUSE | openSUSE Specific Customization of systemd defaults                           | package
+i+ | systemd-devel                              | Development files for libsystemd and libudev                                  | package
+i  | systemd-presets-branding-openSUSE          | Systemd default presets for openSUSE                                          | package
+i  | systemd-presets-common-SUSE                | Systemd default presets for SUSE distributions                                | package
+i  | systemd-rpm-macros                         | RPM macros for systemd                                                        | package
+i  | sysuser-shadow                             | Tool to execute sysusers.d with shadow utilities                              | package
+i+ | sysuser-tools                              | Auto provides for system users                                                | package
+i  | tack                                       | Terminfo action checker                                                       | package
+i+ | tar                                        | GNU implementation of ((t)ape (ar)chiver)                                     | package
+i  | terminfo-base                              | A terminal descriptions database                                              | package
+i+ | time                                       | Run Programs And Summarize System Resource Usage                              | package
+i+ | timezone                                   | Time Zone Descriptions                                                        | package
+i+ | tree                                       | File listing as a tree                                                        | package
+i  | typelib-1_0-GdkPixbuf-2_0                  | Introspection bindings for gdk-pixbuf                                         | package
+i  | typelib-1_0-GdkPixdata-2_0                 | Introspection bindings for gdk-pixdata                                        | package
+i  | typelib-1_0-Gio-2_0                        | Object-Oriented Framework for C                                               | package
+i  | typelib-1_0-GIRepository-3_0               | Object-Oriented Framework for C                                               | package
+i  | typelib-1_0-GLib-2_0                       | Object-Oriented Framework for C                                               | package
+i  | typelib-1_0-GLibUnix-2_0                   | Object-Oriented Framework for C                                               | package
+i  | typelib-1_0-Gly_2                          | Introspection bindings for libglycin                                          | package
+i  | typelib-1_0-GModule-2_0                    | Object-Oriented Framework for C                                               | package
+i  | typelib-1_0-GObject-2_0                    | Object-Oriented Framework for C                                               | package
+i  | typelib-1_0-GUdev-1_0                      | GObject library, to access udev device information -- Introspection bindings  | package
+i  | typelib-1_0-Json-1_0                       | Introspection bindings for libjson-glib                                       | package
+i  | typelib-1_0-Polkit-1_0                     | PolicyKit Authorization Framework -- Introspection bindings                   | package
+i  | unbound-anchor                             | Unbound Anchor cert management tools                                          | package
+i+ | unzip                                      | A program to unpack compressed files                                          | package
+i  | update-alternatives                        | Maintain symbolic links determining default commands                          | package
+i+ | urw-base35-fonts                           | Core Font Set containing 35 freely distributable fonts from (URW)++           | package
+i  | urw-base35-fonts-C059                      | An alternative font family for New Century Schoolbook typeface                | package
+i  | urw-base35-fonts-D050000L                  | An alternative font for ITC Zapf Dingbats typeface                            | package
+i  | urw-base35-fonts-NimbusMonoPS              | An alternative font family for Courier typeface                               | package
+i  | urw-base35-fonts-NimbusRoman               | An alternative font family for Times New Roman typeface                       | package
+i  | urw-base35-fonts-NimbusSans                | An alternative font family for Helvetica typeface                             | package
+i  | urw-base35-fonts-P052                      | An alternative font family for Palatino typeface                              | package
+i  | urw-base35-fonts-StandardSymbolsPS         | An alternative font for Symbol typeface                                       | package
+i  | urw-base35-fonts-URWBookman                | An alternative font family for ITC Bookman typeface                           | package
+i  | urw-base35-fonts-URWGothic                 | An alternative font family for ITC Avant Garde Gothic typeface                | package
+i  | urw-base35-fonts-Z003                      | An alternative font for ITC Zapf Chancery typeface                            | package
+i  | util-linux                                 | A collection of basic system utilities (core part)                            | package
+i+ | util-linux-systemd                         | A collection of basic system utilities (systemd dependent part)               | package
+i+ | vim                                        | Vi IMproved                                                                   | package
+i+ | vim-data                                   | Data files needed for extended vim functionality                              | package
+i  | vim-data-common                            | Common Data files for vim & gvim                                              | package
+i+ | vsftpd                                     | Very Secure FTP Daemon - Written from Scratch                                 | package
+i+ | wget                                       | A Tool for Mirroring FTP and HTTP Servers                                     | package
+i  | which                                      | Displays where a particular program in your path is located                   | package
+i+ | words                                      | An English words dictionary                                                   | package
+i+ | xauth                                      | Utility to edit and display the X authorization information                   | package
+i+ | xdg-dbus-proxy                             | Filtering proxy for D-Bus connections                                         | package
+i  | xkeyboard-config                           | The X Keyboard Extension                                                      | package
+i  | xmlcharent                                 | XML Character Entities                                                        | package
+i  | xorgproto-devel                            | The X11 Protocol collection                                                   | package
+i  | xxd                                        | A hex dump utility                                                            | package
+i  | xz                                         | A Program for Compressing Files with the Lempel–Ziv–Markov algorithm          | package
+i+ | xz-devel                                   | Development package for the LZMA library                                      | package
+i+ | yaml-cpp-devel                             | Development files for yaml-cpp                                                | package
+i+ | zip                                        | File compression program                                                      | package
+i  | zlib-ng-compat-devel                       | Development files for zlib-ng-compat                                          | package
+i  | zstd                                       | Zstandard compression tools                                                   | package
+i+ | zypp-excludedocs                           | Exclude installation of docs by libzypp                                       | package
+i+ | zypp-no-recommends                         | Disable recommends of libzypp by default                                      | package
+i+ | zypper                                     | Command line software manager using libzypp                                   | package

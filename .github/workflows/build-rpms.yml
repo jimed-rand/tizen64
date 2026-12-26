@@ -16,7 +16,7 @@ on:
           - all
   push:
     paths:
-      - "Dockerfile.rpmbuild"
+      - "installed-packages-table.txt"
       - "packaging/rpm/**"
       - "scripts/build-rpms.sh"
       - ".github/workflows/build-rpms.yml"
