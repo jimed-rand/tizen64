@@ -11,7 +11,7 @@ RUN rm -f /etc/zypp/repos.d/*.repo && \
     zypper ar -f https://ftp.gwdg.de/pub/opensuse/tumbleweed/repo/oss/ oss && \
     zypper ar -f https://ftp.gwdg.de/pub/opensuse/update/tumbleweed/ update && \
     zypper --non-interactive --gpg-auto-import-keys refresh && \
-    zypper --non-interactive install --no-recommends \
+    zypper --non-interactive install --allow-downgrade --no-recommends \
       rpm-build \
       rpmdevtools \
       rpmlint \
