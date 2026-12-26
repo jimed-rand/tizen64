@@ -2,8 +2,7 @@
 # Phase 2 RPM builder for Tizen64 (runs inside tizen64-rpmbuild OCI container, or local rpmbuild with --host).
 # Usage:
 #   ./scripts/build-rpms.sh container
-#   ./scripts/build-rpms.sh [compat|nano|linux-firmware|kernel|all]
-#   ./scripts/build-rpms.sh --host [compat|nano|linux-firmware|kernel|all]
+#   ./scripts/build-rpms.sh [--host] [--track common|rolling|m10] <target>
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -53,64 +52,55 @@ ensure_container() {
     fi
 }
 
-run_rpmbuild_compat() {
-    local topdir="$1"
-    local src_stage="$topdir/SOURCES/tizen-gnu-linux-compat-1.0.0"
-    local tarball="$topdir/SOURCES/tizen-gnu-linux-compat-1.0.0.tar.gz"
-    local spec="$ROOT_DIR/packaging/rpm/tizen-gnu-linux-compat/tizen-gnu-linux-compat.spec"
-
-    echo "=== Packaging overlay/tizen-gnu-linux -> tizen-gnu-linux-compat RPM ==="
-    rm -rf "$src_stage" "$tarball"
-    mkdir -p "$topdir"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS} "$src_stage"
-    cp -a "$ROOT_DIR/overlay/tizen-gnu-linux/." "$src_stage/"
-    tar -C "$topdir/SOURCES" -czf "$tarball" "tizen-gnu-linux-compat-1.0.0"
-    rpmbuild --define "_topdir $topdir" -ba "$spec"
-    mkdir -p "$OUT_DIR"
-    find "$topdir/RPMS" "$topdir/SRPMS" -name '*.rpm' -exec cp -f {} "$OUT_DIR/" \;
-    ls -lh "$OUT_DIR"/tizen-gnu-linux-compat-*.rpm
-}
-
-run_rpmbuild_spec() {
-    local pkg="$1"
-    local spec="$ROOT_DIR/packaging/rpm/$pkg/$pkg.spec"
-    if [ ! -f "$spec" ]; then
-        echo "ERROR: Spec not found: $spec" >&2
-        exit 1
-    fi
-    local engine
-    engine="$(pick_engine)"
-    ensure_container
-    mkdir -p "$TRACK_OUT"
-    echo "=== Building RPM '$pkg' (track=$TRACK) inside $RPM_IMAGE ($engine) ==="
-    "$engine" run -i --rm \
-        -v "$ROOT_DIR:/workspace:z" \
-        "$RPM_IMAGE" \
-        bash -s "$pkg" "$TRACK" "$(id -u)" "$(id -g)" <<'EOF'
+# Shared build script executed either inside tizen64-rpmbuild container or directly with --host.
+run_build_script() {
+    cat <<'EOF'
 set -euo pipefail
 PKG="$1"
 TRACK="$2"
 HOST_UID="$3"
 HOST_GID="$4"
-TOPDIR="/root/rpmbuild"
-SPEC="/workspace/packaging/rpm/$PKG/$PKG.spec"
-OUT="/workspace/out/rpms/$TRACK"
+WORKSPACE="$5"
+TOPDIR="$6"
+IS_HOST="$7"
+
+SPEC="$WORKSPACE/packaging/rpm/$PKG/$PKG.spec"
+OUT="$WORKSPACE/out/rpms/$TRACK"
 mkdir -p "$TOPDIR"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS} "$OUT"
+rm -rf "$TOPDIR/RPMS"/* "$TOPDIR/SRPMS"/*
 
 if [ "$PKG" = "tizen-gnu-linux-compat" ]; then
     STAGE="$TOPDIR/SOURCES/tizen-gnu-linux-compat-1.0.0"
     rm -rf "$STAGE" "$TOPDIR/SOURCES/tizen-gnu-linux-compat-1.0.0.tar.gz"
     mkdir -p "$STAGE"
-    cp -a /workspace/overlay/tizen-gnu-linux/. "$STAGE/"
+    cp -a "$WORKSPACE/overlay/tizen-gnu-linux/." "$STAGE/"
     tar -C "$TOPDIR/SOURCES" -czf "$TOPDIR/SOURCES/tizen-gnu-linux-compat-1.0.0.tar.gz" "tizen-gnu-linux-compat-1.0.0"
-elif [ -d "/workspace/packaging/rpm/$PKG/sources" ]; then
-    cp -a "/workspace/packaging/rpm/$PKG/sources/." "$TOPDIR/SOURCES/"
+else
+    if [ -d "$WORKSPACE/packaging/rpm/$PKG/sources" ]; then
+        cp -a "$WORKSPACE/packaging/rpm/$PKG/sources/." "$TOPDIR/SOURCES/"
+    fi
+    for sidecar in "$WORKSPACE/packaging/rpm/$PKG"/*; do
+        [ -f "$sidecar" ] || continue
+        case "$(basename "$sidecar")" in
+            "$PKG.spec") continue ;;
+        esac
+        cp -f "$sidecar" "$TOPDIR/SOURCES/"
+    done
 fi
 
-# Fetch upstream Source0 automatically if spec declares an https URL and file is missing
-spectool_url="$(awk '/^Source0:[[:space:]]*https:\/\//{print $2; exit}' "$SPEC" || true)"
-if [ -n "$spectool_url" ]; then
-    src_ver="$(awk '/^Version:/{print $2; exit}' "$SPEC")"
-    src_name="$(awk '/^Name:/{print $2; exit}' "$SPEC")"
+# Resolve Version/Name (falling back to rpmspec when spec uses macros like %{?systemd_version}).
+src_ver="$(awk '/^Version:/{print $2; exit}' "$SPEC")"
+src_name="$(awk '/^Name:/{print $2; exit}' "$SPEC")"
+case "$src_ver" in
+    *%*) src_ver="$(rpmspec -D "_sourcedir $TOPDIR/SOURCES" -q --qf '%{version}\n' "$SPEC" 2>/dev/null | head -n1)" ;;
+esac
+case "$src_name" in
+    *%*) src_name="$(rpmspec -D "_sourcedir $TOPDIR/SOURCES" -q --qf '%{name}\n' "$SPEC" 2>/dev/null | head -n1)" ;;
+esac
+
+# Fetch upstream Source/Source0/Source1... URLs automatically if file is missing.
+awk '/^Source[0-9]*:[[:space:]]*https?:\/\//{print $2}' "$SPEC" | while IFS= read -r spectool_url; do
+    [ -n "$spectool_url" ] || continue
     resolved="${spectool_url//%\{version\}/$src_ver}"
     resolved="${resolved//%\{name\}/$src_name}"
     base="$(basename "$resolved")"
@@ -121,20 +111,38 @@ if [ -n "$spectool_url" ]; then
             if curl -fSL --retry 3 --retry-delay 2 --retry-connrefused "$resolved" -o "$TOPDIR/SOURCES/$base"; then
                 ok=1; break
             fi
-            echo "Download attempt $attempt failed (SourceForge mirrors can be flaky); retrying..." >&2
+            echo "Download attempt $attempt failed; retrying..." >&2
             sleep 3
         done
         [ "$ok" -eq 1 ] || { echo "ERROR: could not download $resolved" >&2; exit 1; }
     fi
-fi
+done
 
-# Install previously built sibling RPMs inside the container so stacked Wave 2B deps resolve.
+# Install only stacked sibling library/-devel RPMs needed by downstream builds.
+# Never overwrite the builder OS's own rpm, systemd, udev, grub2, dracut, kernel, or firmware.
+rpm_install() {
+    if [ "$(id -u)" -eq 0 ]; then
+        rpm -Uvh --nodeps --replacepkgs "$@" >/dev/null 2>&1 || true
+    elif command -v sudo >/dev/null 2>&1; then
+        sudo rpm -Uvh --nodeps --replacepkgs "$@" >/dev/null 2>&1 || true
+    else
+        echo "WARNING: Not root and sudo unavailable; skipping install of $*" >&2
+    fi
+}
+
 if ls "$OUT"/*.rpm >/dev/null 2>&1; then
     for dep in "$OUT"/*.rpm; do
-        case "$(basename "$dep")" in
+        dep_base="$(basename "$dep")"
+        case "$dep_base" in
             *.src.rpm) continue ;;
+            libndp-*|jansson-*|libmbim-*|libqmi-*|ModemManager-*|appstream-*|ostree-*|xdg-dbus-proxy-*|libzypp-*) ;;
+            *) continue ;;
         esac
-        rpm -Uvh --nodeps --replacepkgs "$dep" >/dev/null 2>&1 || true
+        nevra="$(rpm -qp --qf '%{NAME}-%{VERSION}-%{RELEASE}' "$dep" 2>/dev/null || true)"
+        if [ "$IS_HOST" -eq 1 ] && [ -n "$nevra" ] && rpm -q "$nevra" >/dev/null 2>&1; then
+            continue
+        fi
+        rpm_install "$dep"
     done
 fi
 
@@ -146,9 +154,35 @@ case "$TRACK" in
 esac
 rpmbuild --define "_topdir $TOPDIR" --define "_unpackaged_files_terminate_build 0" ${DIST_TAG:+--define "dist $DIST_TAG"} -ba "$SPEC"
 find "$TOPDIR/RPMS" "$TOPDIR/SRPMS" -name '*.rpm' -exec cp -f {} "$OUT/" \;
-chown "$HOST_UID:$HOST_GID" "$OUT"/*.rpm 2>/dev/null || true
+if [ "$(id -u)" -eq 0 ]; then
+    chown "$HOST_UID:$HOST_GID" "$OUT"/*.rpm 2>/dev/null || true
+fi
 chmod 0644 "$OUT"/*.rpm 2>/dev/null || true
 EOF
+}
+
+run_rpmbuild_spec() {
+    local pkg="$1"
+    local spec="$ROOT_DIR/packaging/rpm/$pkg/$pkg.spec"
+    if [ ! -f "$spec" ]; then
+        echo "ERROR: Spec not found: $spec" >&2
+        exit 1
+    fi
+    mkdir -p "$TRACK_OUT"
+    if [ "$HOST_MODE" -eq 1 ]; then
+        local host_topdir="${RPMBUILD_TOPDIR:-$HOME/rpmbuild}"
+        echo "=== Building RPM '$pkg' (track=$TRACK) on host ($host_topdir) ==="
+        run_build_script | bash -s "$pkg" "$TRACK" "$(id -u)" "$(id -g)" "$ROOT_DIR" "$host_topdir" "1"
+    else
+        local engine
+        engine="$(pick_engine)"
+        ensure_container
+        echo "=== Building RPM '$pkg' (track=$TRACK) inside $RPM_IMAGE ($engine) ==="
+        run_build_script | "$engine" run -i --rm \
+            -v "$ROOT_DIR:/workspace:z" \
+            "$RPM_IMAGE" \
+            bash -s "$pkg" "$TRACK" "$(id -u)" "$(id -g)" "/workspace" "/root/rpmbuild" "0"
+    fi
     ls -lh "$TRACK_OUT"/*.rpm
 }
 
@@ -157,17 +191,9 @@ case "$TARGET" in
         build_container
         ;;
     compat)
-        if [ "$HOST_MODE" -eq 1 ]; then
-            run_rpmbuild_compat "${TMPDIR:-/tmp}/tizen64-rpmbuild"
-        else
-            run_rpmbuild_spec "tizen-gnu-linux-compat"
-        fi
+        run_rpmbuild_spec "tizen-gnu-linux-compat"
         ;;
-    nano|linux-firmware|kernel-tizen64|fastfetch|htop|micro|git|wget|tmux|screen|tree|pciutils|gptfdisk|ncdu|traceroute|xfsprogs|snapper|libndp|jansson|libmbim|libqmi|ModemManager|NetworkManager|grub2|dracut|appstream|ostree|xdg-dbus-proxy|flatpak|qemu-guest-agent|open-vm-tools|virtualbox-guest-additions)
-        if [ "$HOST_MODE" -eq 1 ]; then
-            echo "ERROR: --host is only supported for 'compat'; use container mode for $TARGET." >&2
-            exit 1
-        fi
+    nano|linux-firmware|kernel-tizen64|fastfetch|htop|micro|git|wget|tmux|screen|tree|pciutils|gptfdisk|ncdu|traceroute|xfsprogs|snapper|libndp|jansson|libmbim|libqmi|ModemManager|NetworkManager|grub2|dracut|appstream|ostree|xdg-dbus-proxy|flatpak|qemu-guest-agent|open-vm-tools|virtualbox-guest-additions|rpm|libzypp|zypper|systemd)
         run_rpmbuild_spec "$TARGET"
         ;;
     kernel)
@@ -193,6 +219,11 @@ case "$TARGET" in
             run_rpmbuild_spec "$p"
         done
         ;;
+    wave2c)
+        for p in rpm libzypp zypper systemd; do
+            run_rpmbuild_spec "$p"
+        done
+        ;;
     common)
         for p in tizen-gnu-linux-compat linux-firmware kernel-tizen64; do
             run_rpmbuild_spec "$p"
@@ -204,7 +235,7 @@ case "$TARGET" in
         done
         ;;
     *)
-        echo "Usage: $0 [--host] [--track common|rolling|m10] [container|compat|linux-firmware|kernel|nano|htop|fastfetch|micro|git|wget|tmux|screen|tree|pciutils|gptfdisk|ncdu|traceroute|xfsprogs|snapper|libndp|jansson|libmbim|libqmi|ModemManager|NetworkManager|grub2|dracut|appstream|ostree|xdg-dbus-proxy|flatpak|qemu-guest-agent|open-vm-tools|virtualbox-guest-additions|common|cli|wave2b|flatpak-stack|vm-agents|all]" >&2
+        echo "Usage: $0 [--host] [--track common|rolling|m10] [container|compat|linux-firmware|kernel|nano|htop|fastfetch|micro|git|wget|tmux|screen|tree|pciutils|gptfdisk|ncdu|traceroute|xfsprogs|snapper|libndp|jansson|libmbim|libqmi|ModemManager|NetworkManager|grub2|dracut|appstream|ostree|xdg-dbus-proxy|flatpak|qemu-guest-agent|open-vm-tools|virtualbox-guest-additions|rpm|libzypp|zypper|systemd|common|cli|wave2b|wave2c|flatpak-stack|vm-agents|all]" >&2
         exit 1
         ;;
 esac

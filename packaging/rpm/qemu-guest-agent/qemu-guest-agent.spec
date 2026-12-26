@@ -15,6 +15,7 @@ BuildRequires:  meson
 BuildRequires:  ninja
 BuildRequires:  pkgconf-pkg-config
 BuildRequires:  python3
+BuildRequires:  python3-distlib
 
 %description
 QEMU Guest Agent (qemu-ga) runs inside QEMU/KVM guests to allow the host to

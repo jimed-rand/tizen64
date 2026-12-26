@@ -19,7 +19,7 @@ device modules (such as IDE, SCSI, NVMe, or RAID) needed to access the root
 filesystem. Packaged in Tizen64 to close the initramfs generator gap.
 
 %prep
-%setup -q -n dracut-ng-%{version}
+%setup -q
 
 %build
 ./configure --prefix=/usr --sysconfdir=/etc --libdir=%{_libdir} --disable-documentation --systemdsystemunitdir=%{_unitdir}
@@ -33,7 +33,7 @@ rm -rf %{buildroot}
 %license COPYING
 %{_bindir}/dracut
 %{_bindir}/lsinitrd
-%{_prefix}/lib/dracut
+%{_libdir}/dracut
 %{_sysconfdir}/dracut.conf
 %{_sysconfdir}/dracut.conf.d
 %{_unitdir}/*

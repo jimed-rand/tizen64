@@ -14,6 +14,7 @@ BuildRequires:  glib2-devel
 BuildRequires:  libgudev-1_0-devel
 BuildRequires:  libmbim-devel
 BuildRequires:  libqmi-devel
+BuildRequires:  libxslt-tools
 BuildRequires:  meson
 BuildRequires:  ninja
 BuildRequires:  pkgconf-pkg-config
@@ -44,6 +45,7 @@ meson setup build \
     -Dvapi=false \
     -Dgtk_doc=false \
     -Dman=false \
+    -Dbash_completion=false \
     -Dpolkit=no \
     -Dmbim=true \
     -Dqmi=true \
@@ -65,6 +67,9 @@ DESTDIR=%{buildroot} meson install -C build
 %{_unitdir}/ModemManager.service
 %{_datadir}/dbus-1
 %{_datadir}/icons
+%{_datadir}/ModemManager
+%{_datadir}/locale/*/LC_MESSAGES/ModemManager.mo
+/etc/dbus-1/system.d/org.freedesktop.ModemManager1.conf
 /usr/lib/udev
 
 %files devel

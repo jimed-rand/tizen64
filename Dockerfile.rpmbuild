@@ -84,7 +84,32 @@ RUN rm -f /etc/zypp/repos.d/*.repo && \
       e2fsprogs-devel \
       bubblewrap \
       python3-pyparsing \
+      python3-distlib \
       libtirpc-devel \
+      rpcgen \
+      libxslt-tools \
+      libmspack-devel \
+      augeas-devel \
+      file-devel \
+      libbz2-devel \
+      libcap-devel \
+      libdw-devel \
+      libgcrypt-devel \
+      libmount-devel \
+      libsigc++2-devel \
+      libsolv-devel-static \
+      libsolv-tools-base \
+      libboost_headers-devel \
+      libboost_program_options-devel \
+      libboost_test-devel \
+      lua-devel \
+      pam-devel \
+      python3-Jinja2 \
+      fdupes \
+      rpm-devel \
+      "rubygem(asciidoctor)" \
+      systemd-rpm-macros \
+      yaml-cpp-devel \
       dwarves \
       rsync \
       createrepo_c \

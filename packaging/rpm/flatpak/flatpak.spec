@@ -51,7 +51,7 @@ meson setup build \
     -Ddocbook_docs=disabled \
     -Dgtkdoc=disabled \
     -Dman=disabled \
-    -Dintrospection=disabled \
+    -Dgir=disabled \
     -Dtests=false \
     -Dsystem_bubblewrap=/usr/bin/bwrap \
     -Dsystem_dbus_proxy=/usr/bin/xdg-dbus-proxy \
@@ -66,6 +66,11 @@ meson compile -C build
 %install
 DESTDIR=%{buildroot} meson install -C build
 
+%post
+if [ -x %{_bindir}/flatpak ]; then
+    %{_bindir}/flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo >/dev/null 2>&1 || :
+fi
+
 %files
 %license COPYING
 %{_bindir}/flatpak
@@ -78,8 +83,10 @@ DESTDIR=%{buildroot} meson install -C build
 %{_includedir}/flatpak
 %{_libdir}/pkgconfig/flatpak.pc
 %{_sysconfdir}/profile.d/flatpak*
-%{_sysconfdir}/xdg/autostart/flatpak*
+/etc/dbus-1/system.d/org.freedesktop.Flatpak.SystemHelper.conf
 %{_datadir}/dbus-1
+%{_datadir}/polkit-1
+%{_datadir}/locale/*/LC_MESSAGES/flatpak.mo
 %{_datadir}/flatpak
 %{_datadir}/bash-completion
 %{_datadir}/fish

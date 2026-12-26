@@ -111,6 +111,11 @@
 - [o] Unified CI workflow (`.github/workflows/release-qcow2.yml`) reusing cached common & per-track RPM artifacts and building both `rolling` and `m10`.
 - [~] Per-track CLI gap RPM specs added (`htop`, `fastfetch`, `micro`, `git`, `wget`, `tmux`, `tree`, `pciutils`, `gptfdisk`, `ncdu`, `traceroute`, `xfsprogs`, `snapper`) — CI build verification pending.
 - [~] Wave 2B default replacements: **`libndp`**, **`jansson`**, **`libmbim`**, **`libqmi`**, **`ModemManager`**, **`NetworkManager`**, and native target **`grub2`** specs added (`./scripts/build-rpms.sh --track <track> wave2b`) — wired into KIWI/MIC and unified CI workflow, build verification pending.
+- [NY] Wave 2C core stack refresh (tracking openSUSE Tumbleweed versions; prefer adapting specs from OBS / `src.opensuse.org` for fastest turnaround):
+  - **`systemd`** + init components (`systemd`, `udev`, `libsystemd0`, `systemd-sysvinit`/`systemd-networkd`/`systemd-resolved`, `dbus-broker` if desired) rebuilt via `rpmbuild` against Tizen64 glibc/kernel-headers with SMACK disabled (`-Dsmack=false`). Verify ABI compatibility with Tizen base daemons, `dracut` initramfs generation, and `systemctl --failed` = `0`.
+  - **`rpm`** (+ `rpm-build`, `librpm`) and **`zypper`** (+ `libzypp`) rebuilt to match Tumbleweed's versions (`rpm 4.20.x` + matching `zypper`/`libzypp`) so the existing Tizen `rpm` database migrates cleanly (`rpmdb --rebuilddb`).
+  - **`flatpak-flathub-repo`** (and OBS/`src.opensuse.org` spec imports for `appstream`, `ostree`, `flatpak` if needed) to pre-configure Flathub out of the box and save build/maintenance time.
+  - Gate behind a dedicated local audit pass inside `openSUSE-Packaging` before wiring into KIWI/MIC/CI.
 - [~] Add **`mic`** to the builder container and build matching `.qcow2` images for Rolling & M10 (`kickstart/{rolling,m10}.ks` added, MIC build pending).
 - [o] Add automated post-build parity **diff report with allowlist** (`scripts/diff-kiwi-mic.sh` + `packaging/parity-allowlist.txt`).
 - [NY] Add **`gbs`** for native boot/system/compat RPM packaging.

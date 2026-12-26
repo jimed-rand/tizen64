@@ -22,7 +22,7 @@ restrict sandboxed application access to session and system D-Bus services.
 %setup -q
 
 %build
-meson setup build --prefix=/usr --libdir=%{_libdir} -Dman=false
+meson setup build --prefix=/usr --libdir=%{_libdir} -Dman=disabled
 meson compile -C build
 
 %install

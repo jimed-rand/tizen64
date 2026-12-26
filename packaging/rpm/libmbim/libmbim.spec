@@ -30,14 +30,13 @@ Headers and pkg-config files for building against libmbim.
 %setup -q
 
 %build
-meson setup build --prefix=/usr --libdir=%{_libdir} -Dintrospection=false -Dgtk_doc=false -Dman=false
+meson setup build --prefix=/usr --libdir=%{_libdir} -Dintrospection=false -Dgtk_doc=false -Dman=false -Dbash_completion=false
 meson compile -C build
 
 %install
 DESTDIR=%{buildroot} meson install -C build
 
 %files
-%license COPYING.LIB
 %{_bindir}/mbimcli
 %{_bindir}/mbim-network
 %{_libexecdir}/mbim-proxy

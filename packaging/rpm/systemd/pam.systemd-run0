@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# This file is part of systemd.
+#
+# Used by run0 session (adapted for Tizen64 PAM stack).
+
+auth     required pam_rootok.so
+account  include  system-auth
+session  required pam_loginuid.so
+session  optional pam_keyinit.so force revoke
+session  include  system-auth

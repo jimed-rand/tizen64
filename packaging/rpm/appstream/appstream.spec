@@ -14,6 +14,7 @@ BuildRequires:  gperf
 BuildRequires:  itstool
 BuildRequires:  libcurl-devel
 BuildRequires:  libxml2-devel
+BuildRequires:  libxslt-tools
 BuildRequires:  libyaml-devel
 BuildRequires:  libzstd-devel
 BuildRequires:  meson
@@ -53,15 +54,22 @@ DESTDIR=%{buildroot} meson install -C build
 %files
 %license COPYING
 %{_bindir}/appstreamcli
+%{_bindir}/xb-tool
 %{_libdir}/libappstream.so.*
-%{_sysconfdir}/appstream.conf
+%{_libdir}/libxmlb.so.*
 %{_datadir}/appstream
 %{_datadir}/metainfo
 %{_datadir}/gettext
 %{_datadir}/locale
+%{_datadir}/man/man1/*.1*
+%{_libexecdir}/installed-tests
+%{_datadir}/installed-tests
 
 %files devel
 %{_includedir}/appstream
+%{_includedir}/libxmlb-2
+%{_libdir}/libxmlb.so
+%{_libdir}/pkgconfig/xmlb.pc
 %{_libdir}/libappstream.so
 %{_libdir}/pkgconfig/appstream.pc
 

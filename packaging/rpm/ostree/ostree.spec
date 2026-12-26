@@ -64,6 +64,10 @@ rm -f %{buildroot}%{_libdir}/*.la
 %{_libdir}/libostree-1.so.*
 %{_prefix}/lib/ostree
 %{_unitdir}/ostree-*
+/usr/lib/systemd/system-generators/ostree-system-generator
+/usr/lib/tmpfiles.d/ostree-tmpfiles.conf
+%{_libexecdir}/libostree
+%{_sysconfdir}/grub.d/15_ostree
 %{_sysconfdir}/ostree*
 %{_datadir}/ostree
 %{_datadir}/bash-completion

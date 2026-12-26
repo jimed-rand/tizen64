@@ -1,0 +1,9 @@
+# This file is part of systemd.
+#
+# Used by systemd --user instances (adapted for Tizen64 PAM stack).
+
+auth     required pam_rootok.so
+account  required pam_unix.so no_pass_expiry
+session  required pam_loginuid.so
+session  optional pam_keyinit.so force revoke
+session  include  system-auth

@@ -58,6 +58,7 @@ meson setup build \
     -Dovs=false \
     -Dteamdctl=false \
     -Dwifi=true \
+    -Dppp=false \
     -Dnmtui=true \
     -Dsystemdsystemunitdir=%{_unitdir} \
     -Dudev_dir=/usr/lib/udev
@@ -79,8 +80,14 @@ DESTDIR=%{buildroot} meson install -C build
 %{_includedir}/libnm
 %{_libdir}/pkgconfig/libnm.pc
 %{_unitdir}/NetworkManager*
+%{_unitdir}/nm-*
 %{_datadir}/dbus-1
+%{_datadir}/bash-completion
+%{_datadir}/doc/NetworkManager
+%{_datadir}/locale/*/LC_MESSAGES/NetworkManager.mo
 %{_sysconfdir}/NetworkManager
+/usr/lib/NetworkManager
+/usr/lib/firewalld
 /usr/lib/udev
 
 %changelog

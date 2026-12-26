@@ -67,7 +67,7 @@ rm -rf %{buildroot}%{_infodir} %{buildroot}%{_datadir}/locale
 %license COPYING
 %{_bindir}/grub2-*
 %{_sbindir}/grub2-*
-%{_libdir}/grub
+%{_prefix}/lib/grub
 %{_sysconfdir}/grub.d
 %{_sysconfdir}/bash_completion.d
 %{_datadir}/grub

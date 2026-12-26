@@ -31,14 +31,13 @@ Headers and pkg-config files for building against libqmi.
 %setup -q
 
 %build
-meson setup build --prefix=/usr --libdir=%{_libdir} -Dintrospection=false -Dgtk_doc=false -Dman=false -Dqrtr=false -Dmbim_qmux=true
+meson setup build --prefix=/usr --libdir=%{_libdir} -Dintrospection=false -Dgtk_doc=false -Dman=false -Dqrtr=false -Dmbim_qmux=true -Dbash_completion=false
 meson compile -C build
 
 %install
 DESTDIR=%{buildroot} meson install -C build
 
 %files
-%license COPYING.LIB
 %{_bindir}/qmicli
 %{_bindir}/qmi-network
 %{_bindir}/qmi-firmware-update

@@ -16,6 +16,8 @@ BuildRequires:  glib2-devel
 BuildRequires:  libcurl-devel
 BuildRequires:  libopenssl-devel
 BuildRequires:  libtirpc-devel
+BuildRequires:  rpcgen
+BuildRequires:  libmspack-devel
 BuildRequires:  libtool
 BuildRequires:  libxml2-devel
 BuildRequires:  make
@@ -35,10 +37,12 @@ compositor is installed. Not installed by default on CLI-only Tizen64 images.
 
 %prep
 %setup -q -n open-vm-tools-stable-%{version}
+sed -i 's/^void g_free(void \*p)/void (g_free)(void *p)/' open-vm-tools/lib/rpcChannel/glib_stubs.c
 
 %build
 pushd open-vm-tools
 autoreconf -fi
+export CFLAGS="%{optflags} -std=gnu17 -Wno-error=discarded-qualifiers"
 %configure \
     --without-x \
     --without-gtk3 \
@@ -80,9 +84,12 @@ echo "Install Wayland compositor before enabling VMware desktop drag/drop/clipbo
 %files
 %license open-vm-tools/COPYING
 %{_bindir}/*
-%{_sbindir}/*
 %{_libdir}/*
 %{_sysconfdir}/vmware-tools
+%{_sysconfdir}/pam.d/vmtoolsd
+/lib/udev/rules.d/99-vmware-scsi-udev.rules
+%{_includedir}/libDeployPkg
+%{_includedir}/vmGuestLib
 %{_datadir}/open-vm-tools
 %{_unitdir}/vmtoolsd.service
 
