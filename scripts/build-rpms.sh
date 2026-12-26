@@ -47,10 +47,18 @@ build_container() {
     "$engine" rm -f "$tmp_ctr" >/dev/null 2>&1 || true
     "$engine" run --name "$tmp_ctr" -v "$pkg_list:/tmp/installed-packages-table.txt:ro" "$base_image" /bin/bash -euxo pipefail -c '
         zypper --non-interactive --gpg-auto-import-keys refresh
+        # Always install core rpmbuild toolchain first (fail fast if repos are broken).
+        zypper --non-interactive install --allow-downgrade --no-recommends \
+            rpm-build rpmdevtools rpmlint pkgconf-pkg-config gcc gcc-c++ make cmake meson ninja curl tar gzip xz zstd
+        # Install remaining packages from installed-packages-table.txt, skipping any unavailable names.
         mapfile -t pkgs < <(awk -F"|" "/^i\\+[[:space:]]*\\|/ {gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", \$2); if (\$2 != \"\") print \$2}" /tmp/installed-packages-table.txt)
         echo "Installing ${#pkgs[@]} packages from installed-packages-table.txt..."
-        zypper --non-interactive install --allow-downgrade --no-recommends "${pkgs[@]}" || true
-        # Ensure core rpmbuild dirs exist
+        if ! zypper --non-interactive install --allow-downgrade --no-recommends "${pkgs[@]}"; then
+            echo "Batch install had unavailable/conflicting packages; installing individually..."
+            for p in "${pkgs[@]}"; do
+                zypper --non-interactive install --allow-downgrade --no-recommends "$p" || echo "WARN: skipped $p"
+            done
+        fi
         mkdir -p /root/rpmbuild/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
         zypper clean --all
     '
