@@ -67,6 +67,10 @@ RUN rm -f /etc/zypp/repos.d/*.repo && \
       glib2-devel \
       libgudev-1_0-devel \
       libnl3-devel \
+      libndp-devel \
+      jansson-devel \
+      mobile-broadband-provider-info \
+      libzck-devel \
       libgnutls-devel \
       libpsl-devel \
       readline-devel \
