@@ -51,7 +51,8 @@ build_container() {
         # Remove libressl-devel if preinstalled, as it conflicts with libopenssl-devel (ssl-devel).
         zypper --non-interactive remove libressl-devel || true
         zypper --non-interactive install --allow-downgrade --no-recommends \
-            rpm-build rpmdevtools rpmlint pkgconf-pkg-config gcc gcc-c++ make cmake meson ninja curl tar gzip xz zstd libopenssl-devel
+            rpm-build rpmdevtools rpmlint pkgconf-pkg-config gcc gcc-c++ make cmake meson ninja curl tar gzip xz zstd \
+            libopenssl-devel libevent-devel liburcu-devel go flex dwarves zlib-devel libjson-c-devel gpgme-devel boost-devel
         # Install remaining packages from installed-packages-table.txt, skipping any unavailable names.
         mapfile -t pkgs < <(awk -F"|" "/^i\\+[[:space:]]*\\|/ {gsub(/^[[:space:]]+|[[:space:]]+$/, \"\", \$2); if (\$2 != \"\") print \$2}" /tmp/installed-packages-table.txt)
         echo "Installing ${#pkgs[@]} packages from installed-packages-table.txt..."
