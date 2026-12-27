@@ -11,6 +11,7 @@ Source0:        https://www.kernel.org/pub/linux/utils/fs/xfs/xfsprogs/%{name}-%
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  libblkid-devel
+BuildRequires:  libinih-devel
 BuildRequires:  liburcu-devel
 BuildRequires:  libuuid-devel
 BuildRequires:  pkgconf-pkg-config
